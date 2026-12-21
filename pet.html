@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heart pet</title>
+<meta name="claude:search" content="A playable virtual pet toy drawn as a glossy, see-through cherry-pink plastic heart with lilac wings, in the style of a Tamagotchi. Feed, play with, clean and put to sleep a pixel-art creature that hatches from an egg and grows up. Its stats drop over time, it falls asleep at night by the device clock, and the weather on its little screen can be switched.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050304;--ink:#fff0f7;--soft:#d9b3c8;--pink:#ff4fa3;--lilac:#b89bff;--green:#5fd18a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#050304;color:var(--ink);font:16px/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1{font-weight:700;font-size:clamp(32px,7vw,48px);line-height:1.05;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+main{max-width:620px;margin:0 auto;padding:24px 16px 40px;display:grid;gap:18px;justify-items:center;text-align:center}
+.sub{color:var(--soft);margin:4px 0 0}
+.device{position:relative;width:min(100%,560px);aspect-ratio:560/460;filter:drop-shadow(0 24px 30px #000a)}
+.device svg.body{position:absolute;inset:0;width:100%;height:100%}.glare{pointer-events:none}
+#screen{position:absolute;left:37.86%;top:28.7%;width:24.29%;height:29.57%;image-rendering:pixelated;border-radius:3%;cursor:pointer;touch-action:manipulation}
+.hw{position:absolute;width:10.4%;aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer;transform:translate(-50%,-50%);transition:transform .08s}
+.hw:active{transform:translate(-50%,-46%) scale(.94)}
+.hw:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:50%}
+.hw svg{width:100%;height:100%;overflow:visible}
+#bStar{left:38.4%;top:75.5%}#bRound{left:50%;top:76.5%}#bPill{left:61.6%;top:75.5%}
+</style>
+<main>
+  <header>
+    <h1>Heart pet</h1>
+    <p class="sub">Hatch it, feed it, love it. It sleeps from 10 PM to 7 AM.</p>
+  </header>
+
+  <div class="device" id="device">
+    <svg class="body" viewBox="0 0 560 460" aria-hidden="true">
+      <defs>
+        <path id="heart" d="M280 440C262 440 248 432 230 420C146 366 84 300 84 184C84 92 148 30 222 30C256 30 272 50 280 70C288 50 304 30 338 30C412 30 476 92 476 184C476 300 414 366 330 420C312 432 298 440 280 440Z"/>
+        <clipPath id="hc"><use href="#heart" transform="translate(280 234) scale(.955) translate(-280 -234)"/></clipPath>
+        <filter id="b2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter>
+        <filter id="b5" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+        <filter id="b12" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
+        <radialGradient id="rim" cx=".5" cy=".4" r=".62">
+          <stop offset=".75" stop-color="#ff5fa8"/><stop offset=".93" stop-color="#d81b6e"/><stop offset="1" stop-color="#8e0c45"/>
+        </radialGradient>
+        <radialGradient id="core" cx=".45" cy=".35" r=".7">
+          <stop offset="0" stop-color="#ff9fcd" stop-opacity=".55"/>
+          <stop offset=".6" stop-color="#ff4f9e" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#c0145f" stop-opacity=".8"/>
+        </radialGradient>
+        <linearGradient id="pcb" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#6b0c37"/><stop offset="1" stop-color="#4a0626"/>
+        </linearGradient>
+        <linearGradient id="wingG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f1e8ff" stop-opacity=".9"/>
+          <stop offset=".5" stop-color="#c3a8ff" stop-opacity=".82"/>
+          <stop offset="1" stop-color="#8a62ec" stop-opacity=".9"/>
+        </linearGradient>
+        <linearGradient id="bez" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ff8cc4"/><stop offset=".5" stop-color="#d4206f"/><stop offset="1" stop-color="#8a0b43"/>
+        </linearGradient>
+        <radialGradient id="sock" cx=".5" cy=".4" r=".6">
+          <stop offset="0" stop-color="#5a0a2f"/><stop offset=".8" stop-color="#a8155a"/><stop offset="1" stop-color="#ff8cc4"/>
+        </radialGradient>
+        <path id="spark" d="M0-10C1-2 2-1 10 0C2 1 1 2 0 10C-1 2-2 1-10 0C-2-1-1-2 0-10Z" fill="#fff"/>
+
+        <!-- chubby wing: three sculpted feather lobes, attached at (0,0), grows left -->
+        <g id="wingShape">
+          <path d="M8-6C-14-52-88-74-122-44C-142-26-132 0-110 6C-138 16-138 46-112 54C-128 72-110 98-84 90C-58 108-18 100 8 70Z" fill="#5b2ea8" opacity=".55" filter="url(#b5)" transform="translate(3 6)"/>
+          <path d="M8-6C-14-52-88-74-122-44C-142-26-132 0-110 6C-138 16-138 46-112 54C-128 72-110 98-84 90C-58 108-18 100 8 70Z" fill="url(#wingG)" stroke="#f6f0ff" stroke-opacity=".9" stroke-width="3"/>
+          <!-- feather grooves -->
+          <path d="M-8 8C-40-10-86-12-108 6M-10 36C-44 32-86 40-110 54" fill="none" stroke="#6a40cc" stroke-opacity=".45" stroke-width="5" stroke-linecap="round" filter="url(#b2)"/>
+          <path d="M-8 5C-40-13-86-15-108 3M-10 33C-44 29-86 37-110 51" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+          <!-- inner glow + highlights per lobe -->
+          <ellipse cx="-64" cy="-30" rx="40" ry="14" fill="#fff" opacity=".55" filter="url(#b5)" transform="rotate(-12 -64 -30)"/>
+          <ellipse cx="-80" cy="22" rx="26" ry="8" fill="#fff" opacity=".4" filter="url(#b5)"/>
+          <ellipse cx="-74" cy="70" rx="20" ry="6" fill="#fff" opacity=".35" filter="url(#b5)"/>
+          <path d="M-96-48C-80-58-58-58-40-50" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+          <!-- cream sculpted swirl ridge -->
+          <path d="M-14 4C-50-26-98-22-92 10C-88 32-58 30-62 12C-64 2-76 4-74 12" fill="none" stroke="#b08a52" stroke-opacity=".6" stroke-width="13" stroke-linecap="round" transform="translate(2 4)" filter="url(#b2)"/>
+          <path d="M-14 4C-50-26-98-22-92 10C-88 32-58 30-62 12C-64 2-76 4-74 12" fill="none" stroke="#f6e2b4" stroke-width="11" stroke-linecap="round"/>
+          <path d="M-18 0C-50-25-94-20-89 6" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+        </g>
+      </defs>
+
+      <!-- floor glow -->
+      
+
+      <!-- wings tucked behind the sides -->
+      <use href="#wingShape" transform="translate(140 204) scale(.92)"/>
+      <use href="#wingShape" transform="translate(420 204) scale(-.92 .92)"/>
+
+      <!-- thick polycarbonate edge -->
+      <use href="#heart" fill="url(#rim)"/>
+      <use href="#heart" fill="none" stroke="#ffc4e0" stroke-width="2.5" opacity=".9"/>
+
+      <!-- see-through inside -->
+      <g clip-path="url(#hc)">
+        <rect x="80" y="20" width="400" height="430" fill="#b3125c"/>
+        <path d="M140 80h280v250q0 30-30 30H170q-30 0-30-30Z" fill="url(#pcb)"/>
+        <!-- chips -->
+        <g fill="#2a0414">
+          <rect x="150" y="98" width="38" height="44" rx="3"/><rect x="370" y="108" width="34" height="30" rx="3"/>
+          <rect x="226" y="70" width="44" height="22" rx="2"/><rect x="152" y="222" width="30" height="26" rx="2"/>
+        </g>
+        <g stroke="#e8b46a" stroke-width="1.5" opacity=".8">
+          <path d="M146 104h4M146 112h4M146 120h4M146 128h4M146 136h4M188 104h4M188 112h4M188 120h4M188 128h4M188 136h4"/>
+          <path d="M230 92v4M238 92v4M246 92v4M254 92v4M262 92v4M374 138v4M382 138v4M390 138v4M398 138v4"/>
+        </g>
+        <!-- copper traces -->
+        <g fill="none" stroke="#f0a2c6" stroke-opacity=".35" stroke-width="2">
+          <path d="M188 160h14v40h-14M372 150h-12v60h14M200 300h40v20h80v-20h40M170 260v40h30M390 230v70h-30M250 92v20M300 70v42"/>
+        </g>
+        <!-- parts: ribbon connector, capacitor, LEDs -->
+        <rect x="392" y="236" width="44" height="30" rx="3" fill="#e98a3b"/>
+        <g stroke="#a2541c" stroke-width="2"><path d="M398 238v26M406 238v26M414 238v26M422 238v26M430 238v26"/></g>
+        <rect x="160" y="262" width="12" height="64" rx="6" fill="#ffd48a"/>
+        <rect x="161" y="264" width="3" height="58" rx="1.5" fill="#fff" opacity=".6"/>
+        <g fill="#ffe2a8"><circle cx="210" cy="112" r="2.5"/><circle cx="352" cy="96" r="2.5"/><circle cx="380" cy="180" r="2"/><circle cx="176" cy="190" r="2"/><circle cx="214" cy="318" r="2"/><circle cx="350" cy="320" r="2"/></g>
+        <!-- pink plastic over the board -->
+        <rect x="80" y="20" width="400" height="430" fill="url(#core)"/>
+      </g>
+
+      <!-- inner bevel: the thickness of the plastic -->
+      <use href="#heart" fill="none" stroke="#ffe0ef" stroke-width="7" opacity=".45" filter="url(#b5)" transform="translate(280 234) scale(.95) translate(-280 -234)"/>
+      <use href="#heart" fill="none" stroke="#7d0a3d" stroke-width="2" opacity=".5" transform="translate(280 234) scale(.955) translate(-280 -234)"/>
+
+      <!-- screws -->
+      <g>
+        <circle cx="180" cy="66" r="9" fill="#ffd0e6" stroke="#9e124f" stroke-width="2"/><path d="M175 66h10M180 61v10" stroke="#9e124f" stroke-width="2"/>
+        <circle cx="380" cy="66" r="9" fill="#ffd0e6" stroke="#9e124f" stroke-width="2"/><path d="M375 66h10M380 61v10" stroke="#9e124f" stroke-width="2"/>
+        <circle cx="280" cy="404" r="7" fill="#ffd0e6" stroke="#9e124f" stroke-width="2"/><path d="M276 404h8M280 400v8" stroke="#9e124f" stroke-width="2"/>
+      </g>
+
+      <!-- raised screen frame -->
+      <rect x="192" y="118" width="176" height="176" rx="24" fill="#5c0a30" opacity=".6" filter="url(#b5)" transform="translate(0 6)"/>
+      <rect x="192" y="112" width="176" height="176" rx="24" fill="url(#bez)"/>
+      <rect x="194" y="114" width="172" height="172" rx="22" fill="none" stroke="#ffc2df" stroke-width="2"/>
+      <rect x="204" y="124" width="152" height="152" rx="13" fill="#140309" stroke="#5c0a30" stroke-width="2"/>
+
+      <!-- button sockets -->
+      <ellipse cx="215" cy="351" rx="32" ry="30" fill="url(#sock)"/>
+      <ellipse cx="280" cy="356" rx="33" ry="31" fill="url(#sock)"/>
+      <ellipse cx="345" cy="351" rx="24" ry="32" fill="url(#sock)"/>
+
+      <!-- glossy highlights on the shell -->
+      <ellipse cx="160" cy="92" rx="46" ry="18" fill="#fff" opacity=".6" filter="url(#b5)" transform="rotate(-38 160 92)"/>
+      <path d="M118 150C120 104 150 66 196 54" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85" filter="url(#b2)"/>
+      <path d="M392 52C424 60 446 84 452 112" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7" filter="url(#b2)"/>
+      <path d="M180 372C222 404 250 418 280 428C310 418 338 404 380 372" fill="none" stroke="#ffb3d6" stroke-width="3" opacity=".6" filter="url(#b2)"/>
+
+      <!-- sparkles -->
+      <use href="#spark" transform="translate(150 70) scale(1.1)"/>
+      <use href="#spark" transform="translate(412 120) scale(.8)"/>
+      <use href="#spark" transform="translate(126 270) scale(.9)"/>
+      <use href="#spark" transform="translate(440 286) scale(1.2)"/>
+      <use href="#spark" transform="translate(394 54) scale(.6)"/>
+    </svg>
+
+    <canvas id="screen" width="256" height="256" aria-label="Pet screen. Tap an icon at the bottom to use it."></canvas>
+
+    <!-- glass reflection over the screen -->
+    <svg class="body glare" viewBox="0 0 560 460" aria-hidden="true">
+      <path d="M206 126H300L232 274H206Z" fill="#fff" opacity=".08"/>
+      <path d="M316 126H330L262 274H248Z" fill="#fff" opacity=".06"/>
+    </svg>
+
+    <button class="hw" id="bStar" aria-label="Select next action">
+      <svg viewBox="-30 -30 60 60">
+        <defs><radialGradient id="gS" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#fff7cf"/><stop offset=".6" stop-color="#ffe680"/><stop offset="1" stop-color="#e9b93c"/></radialGradient></defs>
+        <path d="M0-26C3-26 4-18 8-11 16-11 26-10 26-6 26-2 18 3 13 7 15 14 19 24 15 26 11 28 4 21 0 18-4 21-11 28-15 26-19 24-15 14-13 7-18 3-26-2-26-6-26-10-16-11-8-11-4-18-3-26 0-26Z" fill="url(#gS)" stroke="#fff4c4" stroke-width="1.5"/>
+        <ellipse cx="-5" cy="-10" rx="7" ry="4" fill="#fff" opacity=".8"/>
+      </svg>
+    </button>
+    <button class="hw" id="bRound" aria-label="Do the selected action">
+      <svg viewBox="-30 -30 60 60">
+        <defs><radialGradient id="gR" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#e6dbff"/><stop offset=".55" stop-color="#a98bff"/><stop offset="1" stop-color="#6740d0"/></radialGradient></defs>
+        <circle r="26" fill="url(#gR)"/>
+        <circle r="10" fill="#3d1f8a"/><circle r="10" fill="none" stroke="#c9b6ff" stroke-width="2"/>
+        <path d="M-18-10C-14-18-6-22 2-22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+      </svg>
+    </button>
+    <button class="hw" id="bPill" aria-label="Change the weather">
+      <svg viewBox="-30 -30 60 60">
+        <defs><linearGradient id="gP" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff9aa6"/><stop offset=".5" stop-color="#ff6b7d"/><stop offset="1" stop-color="#d93a52"/></linearGradient></defs>
+        <rect x="-15" y="-24" width="30" height="48" rx="15" fill="url(#gP)"/>
+        <rect x="-9" y="-19" width="6" height="22" rx="3" fill="#fff" opacity=".7"/>
+      </svg>
+    </button>
+  </div>
+</main>
+
+<style>
+.panel{width:min(calc(100% - 32px),560px);margin:0 auto 40px;display:grid;gap:14px;background:#2a0c1e;border:2px solid #5c1a42;border-radius:22px;padding:18px}
+#status{font-size:18px;font-weight:700;color:#ff9ccc;margin:0}
+.bars{display:grid;gap:8px;text-align:left}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center}
+.track{height:14px;border-radius:9px;background:#4a1736;overflow:hidden}
+.fill{height:100%;border-radius:9px;transition:width .3s}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.acts button{font:600 16px Fredoka,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:0;cursor:pointer;color:#fff;background:var(--pink)}
+.acts button:nth-child(even){background:#33a865}
+.acts button.ghost{background:transparent;border:2px solid #7a3560;color:var(--soft)}
+.acts button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.acts button[disabled]{opacity:.45;cursor:default}
+.keys{color:var(--soft);font-size:14px;margin:0}
+</style>
+<section class="panel" aria-label="Pet stats and actions">
+  <p id="status" aria-live="polite">An egg! Keep it company…</p>
+  <div class="bars" id="bars"></div>
+  <div class="acts">
+    <button id="aFeed">Feed</button>
+    <button id="aPlay">Play</button>
+    <button id="aClean">Clean</button>
+    <button id="aSleep">Sleep</button>
+    <button id="aWeather" class="ghost">Weather</button>
+    <button id="aNight" class="ghost">Night mode: off</button>
+    <button id="aNew" class="ghost" hidden>New egg</button>
+  </div>
+  <p class="keys">Device buttons: star picks, circle does it, pill changes weather. Keys: 1–4, W for weather, N for night mode.</p>
+</section>
+
+<script>
+{
+// ---------- SETTINGS ----------
+const DECAY_AWAKE = {hunger:1.2, happiness:0.9, cleanliness:0.6};   // points lost per second
+const DECAY_ASLEEP = {hunger:0.3, happiness:0.1, cleanliness:0.2};
+const SICK_LIMIT = 20, SICK_AFTER = 10, SAD_LIMIT = 35;
+const EVOLVE = [[10,'baby'],[90,'child'],[240,'adult']];
+const ACTIONS = ['Feed','Play','Clean','Sleep'];
+const WEATHER = ['sunny','cloudy','rainy'];
+const P = 4; // size of one sprite pixel on the 128px screen
+
+// ---------- PIXEL-ART SPRITES (X outline, B body, W shine) ----------
+const SPRITES = {
+  egg:["....XXXX....","..XXBBBBXX..",".XBBWBBBBBX.",".XBWBBBBBBX.","XBBBBBBBBBBX","XBBBBBBBBBBX","XBBBBBBBBBBX","XBBBBBBBBBBX",".XBBBBBBBBX.","..XXBBBBXX..","....XXXX...."],
+  baby:["....XXXX....","..XXBBBBXX..",".XBWBBBBBBX.","XBBBBBBBBBBX","XBBBBBBBBBBX","XBBBBBBBBBBX","XBBBBBBBBBBX",".XBBBBBBBBX.","..XXXXXXXX.."],
+  child:["..XX....XX..",".XBBX..XBBX.",".XBBBXXBBBX.","XBWBBBBBBBBX","XBBBBBBBBBBX","XBBBBBBBBBBX","XBBBBBBBBBBX","XBBBBBBBBBBX",".XBBBBBBBBX.","..XBBXXBBX..","..XXX..XXX.."],
+  adult:["...XX......XX...","..XBBX....XBBX..","..XBBBXXXXBBBX..",".XBWBBBBBBBBBBX.","XBBBBBBBBBBBBBBX","XBBBBBBBBBBBBBBX","XBBBBBBBBBBBBBBX","XBBBBBBBBBBBBBBX","XBBBBBBBBBBBBBBX",".XBBBBBBBBBBBBX.","..XBBBXXXXBBBX..","..XXXX....XXXX.."]
+};
+const STAGE_COLOR = {egg:'#fff3e0', baby:'#ffd0e6', child:'#ffaad3', adult:'#ff86c0'};
+const SICK_COLOR = '#b8dc98';
+const FACES = {
+  happy:{eyes:[[-2,0],[2,0]], mouth:[[-1,2],[0,3],[1,2]]},
+  normal:{eyes:[[-2,0],[2,0]], mouth:[[-1,2],[0,2],[1,2]]},
+  sad:{eyes:[[-2,0],[2,0]], mouth:[[-1,3],[0,2],[1,3]]},
+  sick:{eyes:[[-2,0],[2,0]], mouth:[[-1,2],[0,3],[1,2]]},
+  sleep:{eyes:[[-3,0],[-2,0],[2,0],[3,0]], mouth:[[0,2]]}
+};
+
+// ---------- STATE ----------
+const newPet = () => ({hunger:100, happiness:100, cleanliness:100, age:0, stage:'egg', next:0,
+  manualSleep:false, sick:false, lowTimer:0, neglect:0, ranAway:false});
+let S = {pet:newPet(), sel:0, weather:0, forceNight:false, saved:Date.now()};
+const fx = {food:0, hearts:0, bubbles:0, bounce:0, sparkle:0, msg:'An egg! Keep it company…', msgT:3};
+let t = 0;
+const rain = Array.from({length:40}, () => [Math.random()*128, Math.random()*100, 2+Math.random()*2]);
+
+// ---------- HELPERS ----------
+const clamp = v => Math.max(0, Math.min(100, v));
+const isNight = () => { const h = new Date().getHours(); return S.forceNight || h >= 22 || h < 7; };
+const asleep = () => S.pet.manualSleep || isNight();
+function mood(p){
+  if (asleep()) return 'sleep';
+  if (p.sick) return 'sick';
+  if (p.happiness < SAD_LIMIT || p.hunger < SAD_LIMIT) return 'sad';
+  return p.happiness > 70 ? 'happy' : 'normal';
+}
+function say(text, sec=2){ fx.msg = text; fx.msgT = sec; document.getElementById('status').textContent = text; }
+
+// ---------- RULES ----------
+function updateStats(p, dt){
+  if (p.stage === 'egg') return;
+  const rates = asleep() ? DECAY_ASLEEP : DECAY_AWAKE, boost = p.sick ? 1.5 : 1;
+  for (const k in rates) p[k] = clamp(p[k] - rates[k]*boost*dt);
+}
+function updateHealth(p, dt){
+  const low = Math.min(p.hunger, p.happiness, p.cleanliness);
+  p.lowTimer = low < SICK_LIMIT ? p.lowTimer + dt : 0;
+  if (p.lowTimer >= SICK_AFTER && !p.sick){ p.sick = true; say('Your pet feels sick!'); }
+  if (p.sick && low > 50){ p.sick = false; say('All better!'); }
+  p.neglect = p.hunger + p.happiness + p.cleanliness === 0 ? p.neglect + dt : 0;
+  if (p.neglect > 30){ p.ranAway = true; say('Your pet ran away…', 4); }
+}
+function updateEvolution(p, dt){
+  p.age += dt;
+  if (p.next >= EVOLVE.length) return;
+  const [need, stage] = EVOLVE[p.next];
+  if (p.age < need) return;
+  const avg = (p.hunger + p.happiness + p.cleanliness)/3;
+  if (p.stage === 'egg' || (avg >= 50 && !p.sick)){
+    p.stage = stage; p.next++; fx.sparkle = 2;
+    say(p.stage === 'baby' ? 'It hatched!' : 'Evolved into ' + stage.toUpperCase() + '!');
+  }
+}
+
+// ---------- ACTIONS ----------
+function act(name){
+  const p = S.pet;
+  if (p.ranAway) return say('Tap “New egg” to start again');
+  if (p.stage === 'egg') return say('Still an egg… wait!');
+  if (asleep() && name !== 'Sleep') return say('Shh… sleeping. Zzz');
+  if (name === 'Sleep' && isNight()) return say('Night time: sleeping till 7 AM');
+  if (name === 'Feed'){ p.hunger = clamp(p.hunger+25); p.cleanliness = clamp(p.cleanliness-5); fx.food = 1.5; say('Yum yum!'); }
+  if (name === 'Play'){ p.happiness = clamp(p.happiness+20); p.hunger = clamp(p.hunger-5); fx.bounce = 1.5; fx.hearts = 1.5; say('Wheee!'); }
+  if (name === 'Clean'){ p.cleanliness = 100; if (p.sick) p.happiness = clamp(p.happiness+10); fx.bubbles = 1.5; say('Squeaky clean!'); }
+  if (name === 'Sleep'){ p.manualSleep = !p.manualSleep; say(p.manualSleep ? 'Goodnight…' : 'Good morning!'); }
+}
+function cycleWeather(){ S.weather = (S.weather+1) % WEATHER.length; say('Weather: ' + WEATHER[S.weather]); }
+function toggleNight(){ S.forceNight = !S.forceNight; say(S.forceNight ? 'Night mode on' : 'Night mode off'); }
+function restart(){ S.pet = newPet(); say('A new egg appeared!'); }
+
+// ---------- DRAWING ----------
+const cv = document.getElementById('screen'), ctx = cv.getContext('2d');
+ctx.scale(2,2); ctx.imageSmoothingEnabled = false;
+const px = (x,y,w,h,c) => { ctx.fillStyle = c; ctx.fillRect(Math.round(x),Math.round(y),w,h); };
+const SKIES = {sunny:['#ff9fd0','#ffe0f0'], cloudy:['#b9a3c4','#e8dbe9'], rainy:['#6f5a86','#a996b8']};
+const dim = c => '#' + c.slice(1).match(/../g).map(h => Math.floor(parseInt(h,16)/3.2).toString(16).padStart(2,'0')).join('');
+
+function drawBackground(night){
+  const w = WEATHER[S.weather]; let [a,b] = SKIES[w];
+  if (night){ a = dim(a); b = dim(b); }
+  for (let y=0; y<104; y+=2){ // banded pixel gradient
+    const m = y/104, A = parseInt(a.slice(1),16), B = parseInt(b.slice(1),16);
+    const ch = s => Math.round(((A>>s)&255)*(1-m) + ((B>>s)&255)*m);
+    px(0,y,128,2,`rgb(${ch(16)},${ch(8)},${ch(0)})`);
+  }
+  if (night){
+    px(104,10,10,10,'#fff6d6'); px(108,10,6,6, dim(a));
+    for (let i=0;i<10;i++) if (Math.sin(t*2+i)>0) px((i*37)%128, 22+(i*23)%50, 1,1,'#fff');
+  } else if (w==='sunny'){
+    px(104,12,12,12,'#ffe066'); px(102,14,16,8,'#ffe066'); px(106,10,8,16,'#ffe066');
+    if (Math.sin(t*3)>0){ px(99,17,2,2,'#ffe066'); px(119,17,2,2,'#ffe066'); px(109,7,2,2,'#ffe066'); px(109,27,2,2,'#ffe066'); }
+  }
+  if (w!=='sunny'){
+    const c = w==='rainy' ? '#8e7ba3' : '#fff';
+    [[10,26],[60,16],[96,34]].forEach(([bx,y],i) => {
+      const x = (bx + t*(4+i*2)) % 160 - 20;
+      px(x,y,22,6,c); px(x+4,y-4,12,4,c);
+    });
+  }
+  if (w==='rainy') for (const d of rain){
+    d[1] += d[2]; if (d[1] > 100){ d[0] = Math.random()*128; d[1] = -5; }
+    px(d[0],d[1],1,4,'#d7e6ff');
+  }
+  px(0,96,128,14, night ? '#3a1530' : '#e8508f');
+  for (let x=0;x<128;x+=8) px(x+(Math.floor(x/8)%2)*4,96,4,2, night ? '#4d1c40' : '#ff7aac');
+}
+
+function drawPet(){
+  const p = S.pet, spr = SPRITES[p.stage], m = mood(p);
+  const w = spr[0].length*P, h = spr.length*P;
+  let x = 64 - w/2, bob = asleep() ? 0 : Math.round(Math.sin(t*3)*1.5);
+  if (fx.bounce > 0) bob = -Math.round(Math.abs(Math.sin(t*10))*12);
+  if (p.stage==='egg') x += Math.round(Math.sin(t*6)*1.5);
+  const y = 98 - h + bob;
+  px(x+6, 97, w-12, 3, 'rgba(80,10,45,.45)');
+  const col = {X:'#2a0a1c', B:p.sick ? SICK_COLOR : STAGE_COLOR[p.stage], W:'#fff'};
+  spr.forEach((row,r) => [...row].forEach((ch,c) => { if (col[ch]) px(x+c*P, y+r*P, P, P, col[ch]); }));
+  if (p.stage==='egg') return;
+  const cx = x + Math.floor(spr[0].length/2)*P, cy = y + Math.floor(spr.length*0.4)*P;
+  const blink = m!=='sleep' && (t%4) < 0.15;
+  FACES[m].eyes.forEach(([dx,dy]) => px(cx+dx*P, cy+dy*P + (blink?2:0), P, blink?1:P, '#2a0a1c'));
+  FACES[m].mouth.forEach(([dx,dy]) => px(cx+dx*P, cy+dy*P-2, P, 2, '#2a0a1c'));
+  if (m==='happy'){ px(cx-4*P, cy+P, P, 2, '#ff4fa3'); px(cx+3*P, cy+P, P, 2, '#ff4fa3'); }
+  if (m==='sad') px(cx-2*P, cy+P + Math.floor((t*10)%8), 2, 3, '#7fb4ff');
+  if (m==='sick') px(x+w-2, y+4, 3, 4, '#7fb4ff');
+  if (p.cleanliness < 40) for (let i=0;i<3;i++){
+    const sx = x+w+2+i*4, sy = y+8+Math.round(Math.sin(t*4+i)*2);
+    px(sx,sy,1,5,'#8a9a40'); px(sx+1,sy-3,1,3,'#8a9a40');
+  }
+}
+
+const HEART = [".XX.XX.","XXXXXXX","XXXXXXX",".XXXXX.","..XXX..","...X..."];
+const heart = (x,y,c='#ff4fa3') => HEART.forEach((r,j) => [...r].forEach((ch,i) => ch==='X' && px(x+i,y+j,1,1,c)));
+
+function drawEffects(){
+  if (fx.food > 0){ const y = 62+Math.round(Math.sin(t*8)*2); px(96,y,8,8,'#ff4a5a'); px(99,y-3,2,3,'#3a9a5a'); px(97,y+1,2,2,'#ff9aa4'); }
+  if (fx.hearts > 0) for (let i=0;i<3;i++) heart(36+i*24, 56 - Math.round((1.5-fx.hearts)*30) - i*4);
+  if (fx.bubbles > 0) for (let i=0;i<7;i++){
+    const bx = 30+(i*11)%68, by = 92 - Math.round((t*30 + i*13) % 60), s = 3+i%2;
+    ctx.strokeStyle = '#e0f0ff'; ctx.lineWidth = 1; ctx.strokeRect(bx, by, s, s);
+  }
+  if (fx.sparkle > 0) for (let i=0;i<10;i++){
+    const a = t*3 + i*Math.PI/5; px(64+Math.cos(a)*40, 66+Math.sin(a)*26, 2, 2, '#fff6a8');
+  }
+  if (asleep() && S.pet.stage!=='egg'){
+    ctx.fillStyle = '#fff'; ctx.font = '8px Silkscreen, monospace';
+    for (let i=0;i<3;i++) ctx.fillText(i<2?'z':'Z', 84+i*6, 54 - (t*10+i*8)%24);
+  }
+}
+
+function drawHud(){
+  const p = S.pet, stats = [['hunger','#ff4a5a'],['happiness','#ff4fa3'],['cleanliness','#7fc8ff']];
+  stats.forEach(([k,c],i) => {
+    px(3, 3+i*6, 26, 4, '#3a0f28'); px(4, 4+i*6, Math.round(24*p[k]/100), 2, p[k] < SICK_LIMIT ? '#ff3030' : c);
+  });
+  // icon bar at the bottom
+  px(0,110,128,18,'#fff0f6');
+  ACTIONS.forEach((a,i) => {
+    const x = i*32, on = i===S.sel;
+    if (on) px(x+2,111,28,16,'#ffc2df');
+    const cx = x+16, cy = 119;
+    if (a==='Feed'){ px(cx-4,cy-3,8,7,'#ff4a5a'); px(cx-1,cy-6,2,3,'#3a9a5a'); }
+    if (a==='Play'){ px(cx-4,cy-4,8,8,'#a98bff'); px(cx-4,cy-1,8,2,'#fff'); }
+    if (a==='Clean'){ px(cx-1,cy-5,2,2,'#4aa8ff'); px(cx-3,cy-3,6,4,'#4aa8ff'); px(cx-2,cy+1,4,2,'#4aa8ff'); }
+    if (a==='Sleep'){ px(cx-4,cy-4,6,8,'#ffd24a'); px(cx-1,cy-4,5,6,on?'#ffc2df':'#fff0f6'); }
+  });
+}
+
+function drawMessage(){
+  if (fx.msgT <= 0) return;
+  ctx.font = '8px Silkscreen, monospace';
+  const w = Math.min(124, ctx.measureText(fx.msg).width + 8), x = 64 - w/2;
+  px(x, 24, w, 12, '#fff'); px(x, 36, w, 1, '#ff4fa3');
+  ctx.fillStyle = '#7a0d44'; ctx.textAlign = 'center'; ctx.fillText(fx.msg, 64, 33, 120); ctx.textAlign = 'left';
+}
+
+function drawGameOver(){
+  ctx.fillStyle = 'rgba(20,4,14,.75)'; ctx.fillRect(0,0,128,110);
+  heart(60,40,'#7a3560');
+  ctx.fillStyle = '#fff'; ctx.font = '8px Silkscreen, monospace'; ctx.textAlign = 'center';
+  ctx.fillText('ran away…', 64, 62); ctx.fillText('press circle', 64, 74); ctx.textAlign = 'left';
+}
+
+// ---------- HTML PANEL ----------
+const barsEl = document.getElementById('bars');
+const LABELS = [['hunger','Hunger'],['happiness','Happiness'],['cleanliness','Cleanliness']];
+barsEl.innerHTML = LABELS.map(([k,l]) => `<div class="bar"><span>${l}</span><div class="track"><div class="fill" id="f-${k}"></div></div><b id="n-${k}"></b></div>`).join('');
+function drawPanel(){
+  const p = S.pet;
+  for (const [k] of LABELS){
+    const v = p[k], f = document.getElementById('f-'+k);
+    f.style.width = v + '%'; f.style.background = v > 60 ? '#5fd18a' : v > SICK_LIMIT ? '#ffd24a' : '#ff4a5a';
+    document.getElementById('n-'+k).textContent = Math.round(v);
+  }
+  const sleeping = asleep() && !p.ranAway;
+  ['aFeed','aPlay','aClean'].forEach(id => document.getElementById(id).disabled = sleeping || p.stage==='egg' || p.ranAway);
+  document.getElementById('aSleep').textContent = p.manualSleep ? 'Wake' : 'Sleep';
+  document.getElementById('aNight').textContent = 'Night mode: ' + (S.forceNight ? 'on' : 'off');
+  document.getElementById('aNew').hidden = !p.ranAway;
+}
+
+// ---------- LOOP (30 FPS) ----------
+let last = performance.now(), acc = 0, panelT = 0, saveT = 0;
+function frame(now){
+  requestAnimationFrame(frame);
+  acc += now - last; last = now;
+  if (acc < 1000/30) return;
+  const dt = Math.min(acc/1000, 0.5); acc = 0; t += dt;
+  const p = S.pet;
+  if (!p.ranAway){ updateStats(p,dt); updateHealth(p,dt); updateEvolution(p,dt); }
+  for (const k of ['food','hearts','bubbles','bounce','sparkle','msgT']) fx[k] = Math.max(0, fx[k]-dt);
+  const night = isNight();
+  drawBackground(night); drawPet(); drawEffects(); drawHud(); drawMessage();
+  if (p.ranAway) drawGameOver();
+  if ((panelT += dt) > 0.25){ panelT = 0; drawPanel(); }
+  if ((saveT += dt) > 2){ saveT = 0; save(); }
+}
+
+// ---------- SAVE / LOAD (this browser only) ----------
+function save(){ S.saved = Date.now(); try { localStorage.setItem('heart-pet', JSON.stringify(S)); } catch(e){} }
+function start(data){
+  let d = data && data.pet ? data : null;
+  if (!d) try { d = JSON.parse(localStorage.getItem('heart-pet')); } catch(e){}
+  if (d && d.pet){
+    S = Object.assign(S, d);
+    // time away counts as gentle, sleepy time (capped at one hour)
+    const away = Math.min(3600, (Date.now() - (d.saved||Date.now()))/1000);
+    if (S.pet.stage !== 'egg' && !S.pet.ranAway) for (const k in DECAY_ASLEEP) S.pet[k] = clamp(S.pet[k] - DECAY_ASLEEP[k]*away);
+    say(S.pet.ranAway ? 'Your pet ran away…' : 'Welcome back!');
+  }
+  window.claude?.hot?.snapshot(() => S);
+  drawPanel(); requestAnimationFrame(frame);
+}
+
+// ---------- INPUT ----------
+const on = (id, f) => document.getElementById(id).addEventListener('click', f);
+ACTIONS.forEach(a => on('a'+a, () => act(a)));
+on('aWeather', cycleWeather); on('aNight', toggleNight); on('aNew', restart);
+on('bStar', () => { S.sel = (S.sel+1) % 4; say(ACTIONS[S.sel]); });
+on('bRound', () => S.pet.ranAway ? restart() : act(ACTIONS[S.sel]));
+on('bPill', cycleWeather);
+cv.addEventListener('click', e => {
+  const r = cv.getBoundingClientRect(), x = (e.clientX-r.left)/r.width*128, y = (e.clientY-r.top)/r.height*128;
+  if (y > 108){ S.sel = Math.min(3, Math.floor(x/32)); act(ACTIONS[S.sel]); }
+});
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'BUTTON' && (e.key === 'Enter' || e.key === ' ')) return;
+  const k = e.key.toLowerCase();
+  if ('1234'.includes(k) && k) { S.sel = +k-1; act(ACTIONS[S.sel]); }
+  else if (k === 'w') cycleWeather();
+  else if (k === 'n') toggleNight();
+  else if (k === 'arrowright' || k === 'arrowleft'){ S.sel = (S.sel + (k==='arrowright'?1:3)) % 4; say(ACTIONS[S.sel]); }
+  else if (k === 'enter') act(ACTIONS[S.sel]);
+});
+
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+<script>
+// Inside Star hub: tell the page how tall the pet is, so its card fits it with no inner scroll.
+if (parent !== window) { const tell = () => { const end = document.querySelector(".panel"); parent.postMessage({ petHeight: end ? end.getBoundingClientRect().bottom + scrollY + 24 : document.documentElement.scrollHeight }, "*"); }; addEventListener("load", tell); addEventListener("resize", tell); new ResizeObserver(tell).observe(document.body); }
+</script>
+</body>
+</html>
