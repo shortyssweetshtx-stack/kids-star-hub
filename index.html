@@ -124,6 +124,15 @@ section{display:none}section.on{display:block}
 .mem svg{width:100%;height:100%;display:block}
 /* routine */
 .steps{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.rcol{display:grid;gap:16px}
+.rname{display:flex;align-items:center;gap:10px;margin:0;font-size:clamp(26px,4vw,34px);color:var(--kc)}
+.rname img{width:44px;height:44px}
+.rcol .card{padding:18px}
+.rcol .steps button{gap:10px;padding-left:12px;padding-right:12px}
+.rcol .steps svg{width:36px;height:36px}
+.rcol .goal{flex-direction:column;align-items:flex-start;gap:6px}.rcol .goal h2{margin:0}
+@media (max-width:560px){.rgrid{grid-template-columns:1fr}}
 .steps svg{flex:none;width:44px;height:44px}
 .meter{height:18px;border-radius:999px;background:color-mix(in srgb,var(--ink) 15%,transparent);overflow:hidden;margin:14px 0 18px}
 .meter i{display:block;height:100%;background:var(--kc,var(--star));border-radius:999px;transition:width .3s}
@@ -205,9 +214,8 @@ dialog::backdrop{background:#0008}
 </div></section>
 
 <section id="v-routine" class="band"><div class="wrap">
-  <div class="head"><div><h1>Routine</h1><p class="sub">Ticks clear by themselves every morning.</p></div>
-  <div class="tabs" id="rkid" style="margin:0"></div></div>
-  <div class="grid2" id="routines"></div>
+  <div class="head"><div><h1>Routine</h1><p class="sub">Ticks clear by themselves every morning.</p></div></div>
+  <div class="rgrid" id="routines"></div>
 </div></section>
 
 <section id="v-countdown" class="band"><div class="wrap">
@@ -476,32 +484,31 @@ const icon = k => `<svg viewBox="0 0 44 44" aria-hidden="true">${ICONS[k]}</svg>
 function checkDay() { if (S.routine.day !== todayStr()) S.routine = { day: todayStr(), ticks: [[], []], v2: 1 }; if (!S.routine.got) S.routine.got = [[], []];
   // Bedtime gained Eat dinner (first) and Go potty: move ticks made on the old list to their new places.
   if (!S.routine.v2) { const to = { b0: "b1", b1: "b2", b2: "b3", b3: "b4", b4: "b6", b5: "b7" }; S.routine.ticks = S.routine.ticks.map(t => t.map(x => to[x] || x)); S.routine.v2 = 1; } }
-function drawRkid() {
-  $("rkid").innerHTML = S.kids.map((k, i) => `<button data-r="${i}" aria-pressed="${S.rkid === i}">${esc(k.name)}</button>`).join("");
-}
+function drawRkid() { if (location.hash === "#routine") drawRoutine(); }   // names changed: the routine headings follow
+// Both kids side by side: each column has the kid's name, then Morning, then Bedtime.
 function drawRoutine() {
-  checkDay(); drawRkid();
-  const t = S.routine.ticks[S.rkid];
-  $("routines").innerHTML = [["Morning", MORNING, "m"], ["Bedtime", BEDTIME, "b"]].map(([name, list, p]) => {
-    const n = list.filter((_, j) => t.includes(p + j)).length;
-    return `<div class="card k${S.rkid}"><div class="goal"><h2>${name}</h2><span class="pill${n === list.length ? " won" : ""}">${n === list.length ? `<img src="img/star-${S.rkid ? "pink" : "purple"}.png" alt=""> Star earned!` : n + " of " + list.length + " · 1 star when done"}</span></div>
-    <div class="meter"><i style="width:${n / list.length * 100}%"></i></div>
-    <ul class="steps">${list.map(([ic, txt], j) => { const d = t.includes(p + j); return `<li><button class="${d ? "done" : ""}" data-s="${p + j}" aria-pressed="${d}">${icon(ic)}<span class="t" style="flex:1">${esc(txt)}</span><span class="box"></span></button></li>`; }).join("")}</ul></div>`;
-  }).join("");
+  checkDay();
+  $("routines").innerHTML = S.kids.map((kid, ki) => { const t = S.routine.ticks[ki];
+    return `<div class="rcol k${ki}"><h2 class="rname"><img src="img/star-${ki ? "pink" : "purple"}.png" alt="">${esc(kid.name)}</h2>` +
+      [["Morning", MORNING, "m"], ["Bedtime", BEDTIME, "b"]].map(([name, list, p]) => {
+        const n = list.filter((_, j) => t.includes(p + j)).length;
+        return `<div class="card k${ki}"><div class="goal"><h2>${name}</h2><span class="pill${n === list.length ? " won" : ""}" data-p="${p}">${n === list.length ? `<img src="img/star-${ki ? "pink" : "purple"}.png" alt=""> Star earned!` : n + " of " + list.length + " · 1 star when done"}</span></div>
+        <div class="meter"><i style="width:${n / list.length * 100}%"></i></div>
+        <ul class="steps">${list.map(([ic, txt], j) => { const d = t.includes(p + j); return `<li><button class="${d ? "done" : ""}" data-k="${ki}" data-s="${p + j}" aria-pressed="${d}" aria-label="${esc(kid.name + ", " + txt)}">${icon(ic)}<span class="t" style="flex:1">${esc(txt)}</span><span class="box"></span></button></li>`; }).join("")}</ul></div>`;
+      }).join("") + `</div>`; }).join("");
 }
-$("rkid").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S.rkid = +b.dataset.r; save(); drawRoutine(); });
 $("routines").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return; checkDay();
-  const t = S.routine.ticks[S.rkid], id = b.dataset.s;
-  S.routine.ticks[S.rkid] = t.includes(id) ? t.filter(x => x !== id) : [...t, id];
+  const b = e.target.closest("button[data-s]"); if (!b) return; checkDay();
+  const ki = +b.dataset.k, t = S.routine.ticks[ki], id = b.dataset.s;
+  S.routine.ticks[ki] = t.includes(id) ? t.filter(x => x !== id) : [...t, id];
   // A whole routine done earns 1 star; undoing a step of it takes that star back.
-  const p = id[0], list = p === "m" ? MORNING : BEDTIME, k = S.kids[S.rkid], got = S.routine.got[S.rkid];
-  const all = list.every((_, j) => S.routine.ticks[S.rkid].includes(p + j));
+  const p = id[0], list = p === "m" ? MORNING : BEDTIME, k = S.kids[ki], got = S.routine.got[ki];
+  const all = list.every((_, j) => S.routine.ticks[ki].includes(p + j));
   let won = false;
   if (all && !got.includes(p)) { got.push(p); earn(k, 1); won = true; }
-  else if (!all && got.includes(p)) { if (earn(k, -1)) S.routine.got[S.rkid] = got.filter(x => x !== p); }
+  else if (!all && got.includes(p)) { if (earn(k, -1)) S.routine.got[ki] = got.filter(x => x !== p); }
   save(); drawRoutine();
-  if (won) { const w = document.querySelector("#routines .pill.won"); if (w && !matchMedia("(prefers-reduced-motion: reduce)").matches) { w.classList.add("pop"); } }
+  if (won) { const w = document.querySelector(`#routines .rcol.k${ki} .pill.won[data-p="${p}"]`); if (w && !matchMedia("(prefers-reduced-motion: reduce)").matches) { w.classList.add("pop"); } }
 });
 
 /* ---------- Countdown ---------- */
