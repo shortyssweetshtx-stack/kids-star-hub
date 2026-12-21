@@ -50,6 +50,8 @@ section{display:none}section.on{display:block}
 .kid{display:grid;gap:16px}
 .kidtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .kidtop input{font-size:28px;font-weight:700;width:9em;border-color:transparent;background:transparent;padding-left:0;color:var(--kc,var(--ink))}
+.nm{display:inline-flex;align-items:center;gap:6px;border-bottom:2px dashed var(--kc);padding-bottom:2px;cursor:text}.nm input{border:0!important;outline:0}.nm svg{width:20px;height:20px;flex:none;fill:var(--kc)}
+#rsum .nm input{font:inherit;font-size:32px;font-weight:700;color:var(--kc);background:transparent;width:8em;padding:0}
 .shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-top:18px}
 .prize{background:#fff;border-radius:22px;padding:16px;display:grid;gap:10px;align-content:start;border:3px solid #ffe27a}
 .prize svg{width:56px;height:56px}
@@ -246,7 +248,7 @@ const starImg = (kid, on) => `<span class="st${on ? " on" : ""}"><img src="${on 
 /* ---------- Stars ---------- */
 function drawKids() {
   $("kids").innerHTML = S.kids.map((k, i) => `<div class="card kid k${i}">
-    <div class="kidtop"><input id="kname${i}" value="${esc(k.name)}" aria-label="Name ${i + 1}"><span class="big" id="kc${i}">${k.stars}</span></div>
+    <div class="kidtop"><label class="nm"><input id="kname${i}" class="kn" data-k="${i}" value="${esc(k.name)}" aria-label="Name ${i + 1}, tap to change">${PEN}</label><span class="big" id="kc${i}">${k.stars}</span></div>
     <div class="stars" aria-label="${k.stars} stars">${Array.from({ length: GOAL }, (_, s) => starImg(i, s < k.stars)).join("")}</div>${k.stars > GOAL ? `<p class="more" style="color:var(--kc);font-weight:700;margin-top:-6px">+ ${k.stars - GOAL} more stars saved</p>` : ""}
     <div class="tally"><span>This week<b>${k.wk}</b></span><span>All time<b>${k.total}</b></span><span>To spend<b style="color:var(--kc)">${k.stars}</b></span></div>
     <div class="goal"><span class="nextp">${nextPrize(k.stars)}</span></div>
@@ -254,7 +256,7 @@ function drawKids() {
     <ul class="chores">${CHORES.map((c, j) => { const d = k.chores.includes(j); return `<li><button class="${d ? "done" : ""}" data-kid="${i}" data-ch="${j}" aria-pressed="${d}"><span class="box"></span><span class="t">${esc(c)}</span></button></li>`; }).join("")}</ul>
   </div>`).join("");
   drawShop();
-  S.kids.forEach((k, i) => $("kname" + i).addEventListener("input", e => { k.name = e.target.value.slice(0, 20) || NAMES[i]; save(); drawRkid(); }));
+
 }
 function bump(i) {
   const el = $("kc" + i); if (el) { el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
@@ -303,7 +305,16 @@ function nextPrize(n) {
   const c = PRIZES.filter(p => p[0] !== "money").map(p => [p[1], COSTS[p[0]]]).sort((a, b) => a[1] - b[1]).find(([, c]) => c > n);
   return c ? (c[1] - n) + " more for " + c[0] : "Enough for any reward!";
 }
-function drawShop() {
+const PEN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.2 4.2l4.6 4.6L8.6 20H4v-4.6zM17 2.4a1.6 1.6 0 0 1 2.3 0l2.3 2.3a1.6 1.6 0 0 1 0 2.3l-1 1-4.6-4.6z"/></svg>`;
+// Each kid's name can be changed on the star chart or in the reward history; every place follows.
+document.addEventListener("focusin", e => { if (e.target.classList?.contains("kn") && /^Kid \d$/.test(e.target.value)) e.target.select(); });
+document.addEventListener("input", e => {
+  const el = e.target; if (!el.classList?.contains("kn")) return;
+  const i = +el.dataset.k; S.kids[i].name = el.value.slice(0, 20).trim() || NAMES[i]; save();
+  document.querySelectorAll(`.kn[data-k="${i}"]`).forEach(x => { if (x !== el) x.value = S.kids[i].name; });
+  drawRkid(); drawShop(true);
+});
+function drawShop(keepNames) {
   $("shop").innerHTML = PRIZES.map(([id, name, art]) => `<div class="prize">
     <svg viewBox="0 0 56 56" aria-hidden="true">${art}</svg><h3>${name}</h3>
     ${id === "money"
@@ -314,10 +325,10 @@ function drawShop() {
   const fmt = t => new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric" });
   const fmtY = t => new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
   const centsOf = e => e.cents ?? (/^\$/.test(e.what) ? e.stars * CENTS : 0);
-  $("rsum").innerHTML = S.kids.map((k, i) => { const mine = S.log.filter(e => e.kid === i), counts = {};
+  if (!keepNames) $("rsum").innerHTML = S.kids.map((k, i) => { const mine = S.log.filter(e => e.kid === i), counts = {};
     mine.forEach(e => { const n = e.id === "money" || /^\$/.test(e.what) ? "Money" : e.what; counts[n] = (counts[n] || 0) + 1; });
     return `<div class="k${i}" style="background:var(--kw);border-radius:18px;padding:14px 16px;color:var(--ink)">
-      <b style="font-size:22px;color:var(--kc);display:inline">${esc(k.name)}</b>
+      <label class="nm"><input class="kn" data-k="${i}" value="${esc(k.name)}" aria-label="Name ${i + 1}, tap to change">${PEN}</label>
       <p>${mine.length} ${mine.length === 1 ? "reward" : "rewards"} · ${mine.reduce((a, e) => a + e.stars, 0)} stars spent · ${money(mine.reduce((a, e) => a + centsOf(e), 0) / CENTS)} cashed out</p>
       <p style="color:var(--gray)">${Object.entries(counts).map(([n, c]) => esc(n) + " × " + c).join(" · ") || "No rewards yet"}</p></div>`; }).join("");
   $("log").innerHTML = S.log.slice().reverse().map((e, j) => `<li class="k${e.kid}"><span><b style="color:var(--kc)">${esc(S.kids[e.kid].name)}</b> traded ${e.stars} ${e.stars === 1 ? "star" : "stars"} for ${esc(e.what)} · ${fmtY(e.at)}</span>${j === 0 ? `<button class="line" data-undo="1">Undo</button>` : ""}</li>`).join("");
