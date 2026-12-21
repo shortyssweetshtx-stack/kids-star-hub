@@ -4,38 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Heart pet</title>
-<meta name="claude:search" content="A playable virtual pet toy drawn as a glossy, see-through cherry-pink plastic heart with lilac wings, in the style of a Tamagotchi. Feed, play with, clean and put to sleep a pixel-art creature that hatches from an egg and grows up. Its stats drop over time, it falls asleep at night by the device clock, and the weather on its little screen can be switched.">
+<meta name="claude:search" content="A playable virtual pet toy where you pick a bunny, kitty, puppy, dragon or puff, drawn as a glossy, see-through cherry-pink plastic heart with lilac wings, in the style of a Tamagotchi. Feed, play with, clean and put to sleep a pixel-art creature that hatches from an egg and grows up. Its stats drop over time, it falls asleep at night by the device clock, and the weather on its little screen can be switched.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Silkscreen&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#050304;--ink:#fff0f7;--soft:#d9b3c8;--pink:#ff4fa3;--lilac:#b89bff;--green:#5fd18a}
+:root{color-scheme:light;--bg:#ffe4f1;--ink:#4a0f2e;--soft:#9a4a74;--pink:#ff4fa3;--lilac:#b89bff;--green:#5fd18a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#050304;color:var(--ink);font:16px/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
-h1{font-weight:700;font-size:clamp(32px,7vw,48px);line-height:1.05;margin:0}
+body{margin:0;background:radial-gradient(circle at 50% 40%,#fff6fb 0,#ffd6ea 75%);color:var(--ink);font:16px/1.4 Fredoka,system-ui,sans-serif;overflow:hidden;height:100dvh}
+h1{font-weight:700;font-size:clamp(26px,4.5vh,40px);color:#d81b6e;line-height:1.05;margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-main{max-width:620px;margin:0 auto;padding:24px 16px 40px;display:grid;gap:18px;justify-items:center;text-align:center}
-.sub{color:var(--soft);margin:4px 0 0}
-.device{position:relative;width:min(100%,560px);aspect-ratio:560/460;filter:drop-shadow(0 24px 30px #000a)}
+main{height:100dvh;max-width:640px;margin:0 auto;padding:12px 12px 14px;display:flex;flex-direction:column;gap:10px;text-align:center}
+.stage{flex:1;min-height:0;container-type:size;display:grid;place-items:center}
+.sub{color:var(--soft);margin:2px 0 0;font-size:15px}
+.device{position:relative;width:min(100cqw,100cqh*560/460);aspect-ratio:560/460;filter:drop-shadow(0 18px 22px #c2186b55)}
 .device svg.body{position:absolute;inset:0;width:100%;height:100%}.glare{pointer-events:none}
 #screen{position:absolute;left:37.86%;top:28.7%;width:24.29%;height:29.57%;image-rendering:pixelated;border-radius:3%;cursor:pointer;touch-action:manipulation}
 .hw{position:absolute;width:10.4%;aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer;transform:translate(-50%,-50%);transition:transform .08s}
 .hw:active{transform:translate(-50%,-46%) scale(.94)}
-.hw:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:50%}
+.hw:focus-visible{outline:3px solid #4a0f2e;outline-offset:3px;border-radius:50%}
 .hw svg{width:100%;height:100%;overflow:visible}
 #bStar{left:38.4%;top:75.5%}#bRound{left:50%;top:76.5%}#bPill{left:61.6%;top:75.5%}
 </style>
 <main>
   <header>
     <h1>Heart pet</h1>
-    <p class="sub">Hatch it, feed it, love it. It sleeps from 10 PM to 7 AM.</p>
+    <p class="sub">Hatch it, feed it, love it. Sleeps 10 PM–7 AM.</p>
   </header>
 
-  <div class="device" id="device">
+  <div class="stage"><div class="device" id="device">
     <svg class="body" viewBox="0 0 560 460" aria-hidden="true">
       <defs>
         <path id="heart" d="M280 440C262 440 248 432 230 420C146 366 84 300 84 184C84 92 148 30 222 30C256 30 272 50 280 70C288 50 304 30 338 30C412 30 476 92 476 184C476 300 414 366 330 420C312 432 298 440 280 440Z"/>
@@ -190,26 +191,35 @@ main{max-width:620px;margin:0 auto;padding:24px 16px 40px;display:grid;gap:18px;
         <rect x="-9" y="-19" width="6" height="22" rx="3" fill="#fff" opacity=".7"/>
       </svg>
     </button>
-  </div>
-</main>
+  </div></div>
 
 <style>
-.panel{width:min(calc(100% - 32px),560px);margin:0 auto 40px;display:grid;gap:14px;background:#2a0c1e;border:2px solid #5c1a42;border-radius:22px;padding:18px}
-#status{font-size:18px;font-weight:700;color:#ff9ccc;margin:0}
-.bars{display:grid;gap:8px;text-align:left}
-.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center}
-.track{height:14px;border-radius:9px;background:#4a1736;overflow:hidden}
+.panel{display:grid;gap:10px;background:#fffafd;border:2px solid #ffb3d6;border-radius:22px;padding:12px;box-shadow:0 8px 24px #e0287f22}
+#status{font-size:16px;font-weight:700;color:#d81b6e;margin:0}
+.bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:left;font-size:14px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 6px}.bar .track{grid-column:1/-1;order:2}
+.track{height:12px;border-radius:9px;background:#ffe0ee;overflow:hidden}
 .fill{height:100%;border-radius:9px;transition:width .3s}
 .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.acts button{font:600 16px Fredoka,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:0;cursor:pointer;color:#fff;background:var(--pink)}
+.acts button{font:600 15px Fredoka,sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:0;cursor:pointer;color:#fff;background:var(--pink)}
 .acts button:nth-child(even){background:#33a865}
-.acts button.ghost{background:transparent;border:2px solid #7a3560;color:var(--soft)}
-.acts button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.acts button.ghost{background:#fff;border:2px solid #ffb3d6;color:#b0155f}
+.acts button:focus-visible{outline:3px solid #4a0f2e;outline-offset:2px}
 .acts button[disabled]{opacity:.45;cursor:default}
-.keys{color:var(--soft);font-size:14px;margin:0}
+.keys{display:none}
+.pick p{margin:0 0 6px;font-weight:600;color:#9a4a74}
+.opts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.opts button{display:grid;justify-items:center;gap:2px;min-width:58px;padding:6px 6px 4px;border-radius:14px;border:2px solid #ffc7e1;background:#fff;font:600 13px Fredoka,sans-serif;color:#4a0f2e;cursor:pointer}
+.opts button[aria-pressed=true]{border-color:#e0287f;background:#ffe3f0}
+.opts button:focus-visible{outline:3px solid #4a0f2e}
+.opts canvas{width:42px;height:42px;image-rendering:pixelated}
 </style>
 <section class="panel" aria-label="Pet stats and actions">
   <p id="status" aria-live="polite">An egg! Keep it company…</p>
+  <div class="pick" id="pick" hidden>
+    <p>Who's in the egg? Pick one</p>
+    <div class="opts" id="opts"></div>
+  </div>
   <div class="bars" id="bars"></div>
   <div class="acts">
     <button id="aFeed">Feed</button>
@@ -218,18 +228,23 @@ main{max-width:620px;margin:0 auto;padding:24px 16px 40px;display:grid;gap:18px;
     <button id="aSleep">Sleep</button>
     <button id="aWeather" class="ghost">Weather</button>
     <button id="aNight" class="ghost">Night mode: off</button>
-    <button id="aNew" class="ghost" hidden>New egg</button>
+    <button id="aNew" class="ghost">New egg</button>
   </div>
   <p class="keys">Device buttons: star picks, circle does it, pill changes weather. Keys: 1–4, W for weather, N for night mode.</p>
 </section>
+</main>
 
 <script>
 {
 // ---------- SETTINGS ----------
-const DECAY_AWAKE = {hunger:1.2, happiness:0.9, cleanliness:0.6};   // points lost per second
-const DECAY_ASLEEP = {hunger:0.3, happiness:0.1, cleanliness:0.2};
-const SICK_LIMIT = 20, SICK_AFTER = 10, SAD_LIMIT = 35;
-const EVOLVE = [[10,'baby'],[90,'child'],[240,'adult']];
+// Points lost per second. 100 / (hours * 3600): awake, hunger empties in about 6 hours,
+// happiness in about 8 hours, cleanliness in about 12 hours.
+const H = 3600;
+const DECAY_AWAKE = {hunger:100/(6*H), happiness:100/(8*H), cleanliness:100/(12*H)};
+const DECAY_ASLEEP = {hunger:100/(24*H), happiness:100/(48*H), cleanliness:100/(36*H)};
+const SICK_LIMIT = 20, SICK_AFTER = 20*60, SAD_LIMIT = 35;      // sick after 20 minutes very low
+const RUN_AWAY_AFTER = 2*H;                                      // all stats at zero for 2 hours
+const EVOLVE = [[10,'baby'],[H,'child'],[24*H,'adult']];         // hatch, then 1 hour, then 1 day
 const ACTIONS = ['Feed','Play','Clean','Sleep'];
 const WEATHER = ['sunny','cloudy','rainy'];
 const P = 4; // size of one sprite pixel on the 128px screen
@@ -241,6 +256,28 @@ const SPRITES = {
   child:["..XX....XX..",".XBBX..XBBX.",".XBBBXXBBBX.","XBWBBBBBBBBX","XBBBBBBBBBBX","XBBBBBBBBBBX","XBBBBBBBBBBX","XBBBBBBBBBBX",".XBBBBBBBBX.","..XBBXXBBX..","..XXX..XXX.."],
   adult:["...XX......XX...","..XBBX....XBBX..","..XBBBXXXXBBBX..",".XBWBBBBBBBBBBX.","XBBBBBBBBBBBBBBX","XBBBBBBBBBBBBBBX","XBBBBBBBBBBBBBBX","XBBBBBBBBBBBBBBX","XBBBBBBBBBBBBBBX",".XBBBBBBBBBBBBX.","..XBBBXXXXBBBX..","..XXXX....XXXX.."]
 };
+// PETS TO PICK FROM. Each has one sprite that grows by drawing bigger pixels.
+// Letters: X outline, B body, W shine, L belly, P inner ear, E floppy ear, H horn, G wing
+const SPECIES = {
+  bunny:{name:'Bunny', face:[8,7], cheeks:[-4,3], colors:{B:'#fff6fa',L:'#ffe0ee',P:'#ff9cc8'}, sprite:[
+    "..XX......XX..",".XBBX....XBBX.",".XBPX....XPBX.",".XBPX....XPBX.",".XBPX....XPBX.",
+    "..XBXXXXXXBX..",".XBBBBBBBBBBX.","XBWBBBBBBBBBBX","XBBBBBBBBBBBBX","XBBBBBBBBBBBBX",
+    "XBBBBLLLLBBBBX",".XBBLLLLLLBBX.",".XBBBLLLLBBBX.","..XBBXXXXBBX..","..XXX....XXX.."]},
+  kitty:{name:'Kitty', face:[5,7], cheeks:[-4,3], colors:{B:'#ffc58a',L:'#fff1dd',P:'#ff9cc8'}, sprite:[
+    ".XX........XX.",".XPX......XPX.",".XBPXXXXXXPBX.","XBBBBBBBBBBBBX","XBWBBBBBBBBBBX",
+    "XBBBBBBBBBBBBX","XBBBBBBBBBBBBX","XBBBBBBBBBBBBX",".XBBBBBBBBBBX.","..XBBLLLLBBX..",
+    "..XBBLLLLBBXXX","..XBBBBBBBBXBX","..XBXXXXXXBXX.","..XX......XX.."]},
+  puppy:{name:'Puppy', face:[4,7], cheeks:[-3,2], colors:{B:'#f0c497',E:'#a8693e',L:'#fff1e0'}, sprite:[
+    "...XXXXXXXX...","..XBBBBBBBBX..",".XXBWBBBBBBXX.","XEEXBBBBBBXEEX","XEEXBBBBBBXEEX",
+    "XEEXBBBBBBXEEX",".XXBBBBBBBBXX.","..XBBBBBBBBX..","..XBBBLLBBBX..",".XBBBLLLLBBBX.",
+    ".XBBBLLLLBBBX.",".XBBBBBBBBBBX.","..XBXXXXXXBX..","..XX......XX.."]},
+  dragon:{name:'Dragon', face:[5,7], cheeks:[-4,3], colors:{B:'#c9b0ff',L:'#fff1c9',H:'#fff1c9',G:'#ff8cc4'}, sprite:[
+    "..X........X..",".XHX......XHX.",".XBBXXXXXXBBX.","XBBBBBBBBBBBBX","XBWBBBBBBBBBBX",
+    "XBBBBBBBBBBBBX","XBBBBBBBBBBBBX",".XBBBBBBBBBBX.","..XBLLLLLLBXGX",".GXBLLLLLLBXGX",
+    "GGXBLLLLLLBXX.",".GXBBBBBBBBX..","..XBXXXXXXBX..","..XX......XX.."]},
+  puff:{name:'Puff', puff:true}
+};
+const GROW = {baby:3, child:4, adult:5};  // pixel size per stage
 const STAGE_COLOR = {egg:'#fff3e0', baby:'#ffd0e6', child:'#ffaad3', adult:'#ff86c0'};
 const SICK_COLOR = '#b8dc98';
 const FACES = {
@@ -252,7 +289,7 @@ const FACES = {
 };
 
 // ---------- STATE ----------
-const newPet = () => ({hunger:100, happiness:100, cleanliness:100, age:0, stage:'egg', next:0,
+const newPet = () => ({species:null, hunger:100, happiness:100, cleanliness:100, age:0, stage:'egg', next:0,
   manualSleep:false, sick:false, lowTimer:0, neglect:0, ranAway:false});
 let S = {pet:newPet(), sel:0, weather:0, forceNight:false, saved:Date.now()};
 const fx = {food:0, hearts:0, bubbles:0, bounce:0, sparkle:0, msg:'An egg! Keep it company…', msgT:3};
@@ -261,8 +298,8 @@ const rain = Array.from({length:40}, () => [Math.random()*128, Math.random()*100
 
 // ---------- HELPERS ----------
 const clamp = v => Math.max(0, Math.min(100, v));
-const isNight = () => { const h = new Date().getHours(); return S.forceNight || h >= 22 || h < 7; };
-const asleep = () => S.pet.manualSleep || isNight();
+const isNight = (when = new Date()) => { const h = when.getHours(); return S.forceNight || h >= 22 || h < 7; };
+const asleep = (when) => S.pet.manualSleep || isNight(when);
 function mood(p){
   if (asleep()) return 'sleep';
   if (p.sick) return 'sick';
@@ -272,9 +309,9 @@ function mood(p){
 function say(text, sec=2){ fx.msg = text; fx.msgT = sec; document.getElementById('status').textContent = text; }
 
 // ---------- RULES ----------
-function updateStats(p, dt){
+function updateStats(p, dt, when){
   if (p.stage === 'egg') return;
-  const rates = asleep() ? DECAY_ASLEEP : DECAY_AWAKE, boost = p.sick ? 1.5 : 1;
+  const rates = asleep(when) ? DECAY_ASLEEP : DECAY_AWAKE, boost = p.sick ? 1.5 : 1;
   for (const k in rates) p[k] = clamp(p[k] - rates[k]*boost*dt);
 }
 function updateHealth(p, dt){
@@ -283,17 +320,18 @@ function updateHealth(p, dt){
   if (p.lowTimer >= SICK_AFTER && !p.sick){ p.sick = true; say('Your pet feels sick!'); }
   if (p.sick && low > 50){ p.sick = false; say('All better!'); }
   p.neglect = p.hunger + p.happiness + p.cleanliness === 0 ? p.neglect + dt : 0;
-  if (p.neglect > 30){ p.ranAway = true; say('Your pet ran away…', 4); }
+  if (p.neglect > RUN_AWAY_AFTER){ p.ranAway = true; say('Your pet ran away…', 4); }
 }
 function updateEvolution(p, dt){
   p.age += dt;
   if (p.next >= EVOLVE.length) return;
   const [need, stage] = EVOLVE[p.next];
   if (p.age < need) return;
+  if (p.stage === 'egg' && !p.species){ if (fx.msgT <= 0) say('Pick who hatches!'); return; }
   const avg = (p.hunger + p.happiness + p.cleanliness)/3;
   if (p.stage === 'egg' || (avg >= 50 && !p.sick)){
-    p.stage = stage; p.next++; fx.sparkle = 2;
-    say(p.stage === 'baby' ? 'It hatched!' : 'Evolved into ' + stage.toUpperCase() + '!');
+    p.stage = stage; p.next++; fx.sparkle = 2; if (stage === 'baby') drawPicker();
+    say(p.stage === 'baby' ? `A baby ${SPECIES[p.species].name.toLowerCase()} hatched!` : 'Evolved into ' + stage.toUpperCase() + '!');
   }
 }
 
@@ -311,7 +349,8 @@ function act(name){
 }
 function cycleWeather(){ S.weather = (S.weather+1) % WEATHER.length; say('Weather: ' + WEATHER[S.weather]); }
 function toggleNight(){ S.forceNight = !S.forceNight; say(S.forceNight ? 'Night mode on' : 'Night mode off'); }
-function restart(){ S.pet = newPet(); say('A new egg appeared!'); }
+function restart(){ S.pet = newPet(); say('A new egg! Pick who is inside'); drawPicker(); }
+function choose(id){ S.pet.species = id; say(SPECIES[id].name + ' is in the egg!'); drawPicker(); }
 
 // ---------- DRAWING ----------
 const cv = document.getElementById('screen'), ctx = cv.getContext('2d');
@@ -350,22 +389,37 @@ function drawBackground(night){
   for (let x=0;x<128;x+=8) px(x+(Math.floor(x/8)%2)*4,96,4,2, night ? '#4d1c40' : '#ff7aac');
 }
 
+// paint a sprite onto any canvas context
+function paint(c, spr, col, x, y, pp){
+  spr.forEach((row,r) => [...row].forEach((ch,i) => { if (col[ch]){ c.fillStyle = col[ch]; c.fillRect(Math.round(x+i*pp), Math.round(y+r*pp), pp, pp); } }));
+}
+// everything needed to draw this pet at its stage
+function look(p){
+  const sp = SPECIES[p.species];
+  if (p.stage === 'egg' || !sp || sp.puff){
+    const spr = SPRITES[p.stage];
+    return {spr, pp:P, col:{B:STAGE_COLOR[p.stage]}, face:[Math.floor(spr.length*0.4), Math.floor(spr[0].length/2)], cheeks:[-4,3]};
+  }
+  return {spr:sp.sprite, pp:GROW[p.stage], col:{...sp.colors}, face:sp.face, cheeks:sp.cheeks};
+}
+
 function drawPet(){
-  const p = S.pet, spr = SPRITES[p.stage], m = mood(p);
+  const p = S.pet, m = mood(p), L = look(p), spr = L.spr, P = L.pp;
   const w = spr[0].length*P, h = spr.length*P;
   let x = 64 - w/2, bob = asleep() ? 0 : Math.round(Math.sin(t*3)*1.5);
-  if (fx.bounce > 0) bob = -Math.round(Math.abs(Math.sin(t*10))*12);
+  if (fx.bounce > 0) bob = -Math.round(Math.abs(Math.sin(t*10))*10);
   if (p.stage==='egg') x += Math.round(Math.sin(t*6)*1.5);
   const y = 98 - h + bob;
   px(x+6, 97, w-12, 3, 'rgba(80,10,45,.45)');
-  const col = {X:'#2a0a1c', B:p.sick ? SICK_COLOR : STAGE_COLOR[p.stage], W:'#fff'};
-  spr.forEach((row,r) => [...row].forEach((ch,c) => { if (col[ch]) px(x+c*P, y+r*P, P, P, col[ch]); }));
+  const col = {...L.col, X:'#2a0a1c', W:'#fff'};
+  if (p.sick && p.stage!=='egg') col.B = SICK_COLOR;
+  paint(ctx, spr, col, x, y, P);
   if (p.stage==='egg') return;
-  const cx = x + Math.floor(spr[0].length/2)*P, cy = y + Math.floor(spr.length*0.4)*P;
+  const cx = x + L.face[1]*P, cy = y + L.face[0]*P;
   const blink = m!=='sleep' && (t%4) < 0.15;
   FACES[m].eyes.forEach(([dx,dy]) => px(cx+dx*P, cy+dy*P + (blink?2:0), P, blink?1:P, '#2a0a1c'));
-  FACES[m].mouth.forEach(([dx,dy]) => px(cx+dx*P, cy+dy*P-2, P, 2, '#2a0a1c'));
-  if (m==='happy'){ px(cx-4*P, cy+P, P, 2, '#ff4fa3'); px(cx+3*P, cy+P, P, 2, '#ff4fa3'); }
+  FACES[m].mouth.forEach(([dx,dy]) => px(cx+dx*P, cy+dy*P-Math.floor(P/2), P, Math.ceil(P/2), '#2a0a1c'));
+  if (m==='happy') L.cheeks.forEach(dx => px(cx+dx*P, cy+P, P, Math.ceil(P/2), '#ff7ab8'));
   if (m==='sad') px(cx-2*P, cy+P + Math.floor((t*10)%8), 2, 3, '#7fb4ff');
   if (m==='sick') px(x+w-2, y+4, 3, 4, '#7fb4ff');
   if (p.cleanliness < 40) for (let i=0;i<3;i++){
@@ -441,7 +495,33 @@ function drawPanel(){
   ['aFeed','aPlay','aClean'].forEach(id => document.getElementById(id).disabled = sleeping || p.stage==='egg' || p.ranAway);
   document.getElementById('aSleep').textContent = p.manualSleep ? 'Wake' : 'Sleep';
   document.getElementById('aNight').textContent = 'Night mode: ' + (S.forceNight ? 'on' : 'off');
-  document.getElementById('aNew').hidden = !p.ranAway;
+}
+
+// ---------- PET PICKER ----------
+function drawPicker(){
+  const p = S.pet, box = document.getElementById('pick');
+  box.hidden = p.stage !== 'egg' || p.ranAway;
+  if (box.hidden) return;
+  const opts = document.getElementById('opts');
+  opts.innerHTML = Object.entries(SPECIES).map(([id,sp]) =>
+    `<button data-id="${id}" aria-pressed="${p.species===id}"><canvas width="48" height="48"></canvas>${sp.name}</button>`).join('');
+  opts.querySelectorAll('button').forEach(b => {
+    const id = b.dataset.id, c = b.querySelector('canvas').getContext('2d');
+    const L = look({species:id, stage:'adult'}), pp = 3, spr = L.spr;
+    const x = Math.round((48 - spr[0].length*pp)/2), y = Math.round((48 - spr.length*pp)/2);
+    paint(c, spr, {...L.col, X:'#2a0a1c', W:'#fff', B:L.col.B || STAGE_COLOR.adult}, x, y, pp);
+    const cx = x + L.face[1]*pp, cy = y + L.face[0]*pp; c.fillStyle = '#2a0a1c';
+    FACES.happy.eyes.forEach(([dx,dy]) => c.fillRect(cx+dx*pp, cy+dy*pp, pp, pp));
+    FACES.happy.mouth.forEach(([dx,dy]) => c.fillRect(cx+dx*pp, cy+dy*pp-1, pp, 2));
+    b.addEventListener('click', () => choose(id));
+  });
+}
+let confirmNew = 0;
+function askNew(){
+  const b = document.getElementById('aNew');
+  if (S.pet.ranAway || S.pet.stage === 'egg' || Date.now() < confirmNew){ confirmNew = 0; b.textContent = 'New egg'; return restart(); }
+  confirmNew = Date.now() + 3000; b.textContent = 'Tap again to start over';
+  setTimeout(() => { if (Date.now() >= confirmNew) b.textContent = 'New egg'; }, 3100);
 }
 
 // ---------- LOOP (30 FPS) ----------
@@ -468,19 +548,25 @@ function start(data){
   if (!d) try { d = JSON.parse(localStorage.getItem('heart-pet')); } catch(e){}
   if (d && d.pet){
     S = Object.assign(S, d);
-    // time away counts as gentle, sleepy time (capped at one hour)
-    const away = Math.min(3600, (Date.now() - (d.saved||Date.now()))/1000);
-    if (S.pet.stage !== 'egg' && !S.pet.ranAway) for (const k in DECAY_ASLEEP) S.pet[k] = clamp(S.pet[k] - DECAY_ASLEEP[k]*away);
+    if (S.pet.species === undefined) S.pet.species = S.pet.stage === 'egg' ? null : 'puff';
+    // Replay the time you were away, one minute at a time (up to 2 days), so the pet
+    // keeps living while the page is closed, and sleeps through the nights.
+    const away = Math.min(48*H, Math.max(0, (Date.now() - (d.saved||Date.now()))/1000));
+    const p = S.pet, end = Date.now();
+    for (let s = away; s > 0 && !p.ranAway; s -= 60){
+      const step = Math.min(60, s), when = new Date(end - s*1000);
+      updateStats(p, step, when); updateHealth(p, step); updateEvolution(p, step);
+    }
     say(S.pet.ranAway ? 'Your pet ran away…' : 'Welcome back!');
   }
   window.claude?.hot?.snapshot(() => S);
-  drawPanel(); requestAnimationFrame(frame);
+  drawPanel(); drawPicker(); requestAnimationFrame(frame);
 }
 
 // ---------- INPUT ----------
 const on = (id, f) => document.getElementById(id).addEventListener('click', f);
 ACTIONS.forEach(a => on('a'+a, () => act(a)));
-on('aWeather', cycleWeather); on('aNight', toggleNight); on('aNew', restart);
+on('aWeather', cycleWeather); on('aNight', toggleNight); on('aNew', askNew);
 on('bStar', () => { S.sel = (S.sel+1) % 4; say(ACTIONS[S.sel]); });
 on('bRound', () => S.pet.ranAway ? restart() : act(ACTIONS[S.sel]));
 on('bPill', cycleWeather);
@@ -500,10 +586,6 @@ addEventListener('keydown', e => {
 
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }
-</script>
-<script>
-// Inside Star hub: tell the page how tall the pet is, so its card fits it with no inner scroll.
-if (parent !== window) { const tell = () => { const end = document.querySelector(".panel"); parent.postMessage({ petHeight: end ? end.getBoundingClientRect().bottom + scrollY + 24 : document.documentElement.scrollHeight }, "*"); }; addEventListener("load", tell); addEventListener("resize", tell); new ResizeObserver(tell).observe(document.body); }
 </script>
 </body>
 </html>

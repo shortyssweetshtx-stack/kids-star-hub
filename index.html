@@ -124,8 +124,8 @@ section{display:none}section.on{display:block}
 .mem svg{width:100%;height:100%;display:block}
 /* routine */
 .steps{display:grid;gap:10px;list-style:none;margin:0;padding:0}
-.petcard{margin-top:24px;border-radius:28px;overflow:hidden;background:#050304}
-.petframe{display:block;width:100%;height:1150px;border:0}
+.petcard{margin-top:24px;border-radius:28px;overflow:hidden;background:#ffd6ea}
+.petframe{display:block;width:100%;height:clamp(640px,82vh,940px);border:0}
 .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
 .rcol{display:grid;gap:16px}
 .rname{display:flex;align-items:center;gap:10px;margin:0;font-size:clamp(26px,4vw,34px);color:var(--kc)}
@@ -444,8 +444,6 @@ function drawGame() {
   document.querySelectorAll("#gtabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.g === G));
   G === "mem" ? newMem() : drawQuiz();
 }
-// The Heart pet sits in its own frame; it says how tall it is, and its card grows to fit.
-addEventListener("message", e => { const h = e.data?.petHeight, f = document.querySelector(".petframe"); if (f && h > 200 && e.source === f.contentWindow) f.style.height = Math.ceil(h) + "px"; });
 $("gtabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; G = b.dataset.g; score = 0; drawGame(); });
 $("game").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
