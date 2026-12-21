@@ -1,0 +1,30 @@
+name: Reminders
+# Every hour, send the morning or evening note to each iPad whose chosen hour it is.
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install --no-audit --no-fund
+        working-directory: reminders
+      - run: node send.mjs
+        working-directory: reminders
+        env:
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+      # GitHub pauses hourly jobs after 60 quiet days. A tiny monthly note keeps them running.
+      - name: Keep the schedule awake
+        run: |
+          last=$(git log -1 --format=%ct)
+          if [ $(( $(date +%s) - last )) -gt $(( 45*86400 )) ]; then
+            git config user.name "star-hub-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            date -u +%F > reminders/awake.txt; git add reminders/awake.txt
+            git commit -m "Keep reminders running"; git push
+          fi
