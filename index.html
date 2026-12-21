@@ -129,6 +129,26 @@ section{display:none}section.on{display:block}
 .meter i{display:block;height:100%;background:var(--kc,var(--star));border-radius:999px;transition:width .3s}
 /* countdown */
 .days{display:grid;gap:10px}
+.em{display:inline-grid;place-items:center;width:1.5em;font-size:1.1em;margin-right:4px;vertical-align:-2px}
+.stamp{display:inline-grid;place-items:center;width:42px;height:42px;margin-right:6px;border:3px dashed #e0408c;border-radius:50%;background:#fff0f7;font-size:22px;line-height:1;transform:rotate(-12deg);box-shadow:inset 0 0 0 3px #fff0f7,inset 0 0 0 5px #ffb3d6;vertical-align:middle}
+.stamp.sm{width:36px;height:36px;font-size:19px;border-width:2px;margin:0}
+.next h2 .stamp{width:52px;height:52px;font-size:28px}
+.calcard{margin-top:24px}
+.calhead{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.calhead h2{flex:1;margin:0}
+.calhead button{min-width:52px;min-height:52px;border-radius:50%;font-size:26px;font-weight:700;padding:0}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .wd{text-align:center;font-weight:700;color:var(--gray);font-size:15px;padding-bottom:4px}
+.cal .c{min-height:78px;border-radius:14px;background:#fff;padding:6px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.cal .c.out{background:transparent}
+.cal .c b{font-size:18px}
+.cal .c.today{box-shadow:inset 0 0 0 3px var(--accent)}
+.cal .c.today b{color:var(--accent)}
+.cal .c.big{background:#fff1a8;box-shadow:inset 0 0 0 2px #ffc53d}
+.cal .c.big.today{box-shadow:inset 0 0 0 3px var(--accent)}
+.cal .c .ev{font-size:24px;line-height:1.1}
+.cal .c small{font-size:12px;line-height:1.15;color:var(--ink);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+@media (max-width:600px){.cal .c small{display:none}.cal .c{min-height:60px}}
 .dayrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;background:var(--card);border-radius:20px;padding:14px 18px}
 .dayrow b{font-size:20px}
 .dayrow .n{grid-row:span 2;font-size:34px;font-weight:700;color:var(--accent);text-align:right}
@@ -207,6 +227,10 @@ dialog::backdrop{background:#0008}
       <p class="fact" id="fact"></p>
       <button class="soft" id="morefact">Another fact</button>
     </div>
+  </div>
+  <div class="card calcard">
+    <div class="calhead"><button class="soft" id="calprev" aria-label="Last month">‹</button><h2 id="calmonth"></h2><button class="soft" id="calnext" aria-label="Next month">›</button></div>
+    <div class="cal" id="cal"></div>
   </div>
 </div></section>
 </main>
@@ -482,6 +506,35 @@ $("routines").addEventListener("click", e => {
 
 /* ---------- Countdown ---------- */
 function nextDate(m, d) { const now = new Date(), t = todayStr(); let y = now.getFullYear(); let s = y + "-" + pad(m) + "-" + pad(d); if (s < t) s = (y + 1) + "-" + pad(m) + "-" + pad(d); return s; }
+// An emoji for each big day; birthdays get a cupcake stamp.
+const isBday = name => /birthday|bday/i.test(name);
+const EMOJI = [[/new year/i, "🎉"], [/valentine/i, "💝"], [/patrick/i, "🍀"], [/fool/i, "🤪"], [/earth/i, "🌎"], [/summer/i, "☀️"], [/halloween/i, "🎃"], [/christmas/i, "🎄"], [/school/i, "🎒"],
+  [/thanksgiving/i, "🦃"], [/easter/i, "🐰"], [/trip|vacation|holiday/i, "✈️"], [/beach|pool|swim/i, "🏖️"], [/party/i, "🎈"], [/game|match/i, "⚽"], [/show|play|recital/i, "🎭"], [/dentist|doctor/i, "🩺"]];
+const emojiOf = name => (EMOJI.find(([re]) => re.test(name)) || [, "⭐"])[1];
+const mark = (name, sm) => isBday(name) ? `<span class="stamp${sm ? " sm" : ""}" role="img" aria-label="Birthday">🧁</span>` : `<span class="em" aria-hidden="true">${emojiOf(name)}</span>`;
+let calAt = null;   // first day of the month on show, "YYYY-MM"
+function bigDaysOf(y, m) {   // big days in month m (1 to 12) of year y
+  const out = [], add = (d, name) => out.push({ d, name });
+  HOLIDAYS.forEach(([hm, hd, name]) => { if (hm === m) add(hd, name); });
+  ONCE.forEach(([date, name]) => { const [yy, mm, dd] = date.split("-").map(Number); if (yy === y && mm === m) add(dd, name); });
+  S.days.forEach(x => { const [yy, mm, dd] = x.date.split("-").map(Number); if (mm === m && (x.yearly || yy === y)) add(dd, x.name); });
+  return out;
+}
+function drawCal() {
+  const t = todayStr(); if (!calAt) calAt = t.slice(0, 7);
+  const [y, m] = calAt.split("-").map(Number), first = new Date(y, m - 1, 1), n = new Date(y, m, 0).getDate(), lead = first.getDay();
+  $("calmonth").textContent = first.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+  const evs = bigDaysOf(y, m), wd = Array.from({ length: 7 }, (_, i) => new Date(2023, 0, 1 + i).toLocaleDateString(undefined, { weekday: "short" }));
+  let h = wd.map(w => `<div class="wd">${esc(w)}</div>`).join("") + `<div class="c out"></div>`.repeat(lead);
+  for (let d = 1; d <= n; d++) {
+    const ds = y + "-" + pad(m) + "-" + pad(d), mine = evs.filter(e => e.d === d);
+    const label = new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }) + (mine.length ? ": " + mine.map(e => e.name).join(", ") : "") + (ds === t ? ", today" : "");
+    h += `<div class="c${ds === t ? " today" : ""}${mine.length ? " big" : ""}" aria-label="${esc(label)}"><b>${d}</b>${mine.map(e => `<span class="ev">${mark(e.name, true)}</span><small>${esc(e.name)}</small>`).join("")}</div>`;
+  }
+  $("cal").innerHTML = h;
+}
+$("calprev").addEventListener("click", () => { const [y, m] = calAt.split("-").map(Number), d = new Date(y, m - 2, 1); calAt = d.getFullYear() + "-" + pad(d.getMonth() + 1); drawCal(); });
+$("calnext").addEventListener("click", () => { const [y, m] = calAt.split("-").map(Number), d = new Date(y, m, 1); calAt = d.getFullYear() + "-" + pad(d.getMonth() + 1); drawCal(); });
 function drawDays() {
   const t = dayNum(todayStr());
   const all = [...HOLIDAYS.map(([m, d, name]) => ({ name, date: nextDate(m, d), own: -1 })), ...ONCE.map(([date, name]) => ({ name, date, own: -1 })),
@@ -489,12 +542,13 @@ function drawDays() {
     .map(x => ({ ...x, n: dayNum(x.date) - t })).filter(x => x.n >= 0).sort((a, b) => a.n - b.n);
   const first = all[0];
   const fmt = s => new Date(s + "T12:00").toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
-  $("next").innerHTML = first ? `<span class="num">${first.n === 0 ? "0" : first.n}</span><div><h2>${esc(first.name)}</h2><p class="sub">${first.n === 0 ? "It's today!" : first.n === 1 ? "Just one more sleep!" : first.n + " sleeps to go · " + esc(fmt(first.date))}</p></div>` : "";
+  $("next").innerHTML = first ? `<span class="num">${first.n === 0 ? "0" : first.n}</span><div><h2>${mark(first.name)}${esc(first.name)}</h2><p class="sub">${first.n === 0 ? "It's today!" : first.n === 1 ? "Just one more sleep!" : first.n + " sleeps to go · " + esc(fmt(first.date))}</p></div>` : "";
   const max = Math.max(...all.map(x => x.n), 1);
-  $("days").innerHTML = all.slice(1, 14).map(x => `<div class="dayrow"><div><b>${esc(x.name)}</b><br><small>${esc(fmt(x.date))}</small></div>
+  $("days").innerHTML = all.slice(1, 14).map(x => `<div class="dayrow"><div><b>${mark(x.name)}${esc(x.name)}</b><br><small>${esc(fmt(x.date))}</small></div>
     <span class="n">${x.n}<small> days</small></span>
     ${x.own >= 0 ? `<button class="line x" data-del="${x.own}" aria-label="Remove ${esc(x.name)}">Remove</button>` : ""}
     <div class="bar"><i style="width:${Math.max(3, 100 - x.n / max * 100)}%"></i></div></div>`).join("");
+  drawCal();
 }
 $("addday").addEventListener("submit", e => {
   e.preventDefault();
