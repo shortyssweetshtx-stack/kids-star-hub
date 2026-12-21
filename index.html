@@ -213,7 +213,7 @@ dialog::backdrop{background:#0008}
     <button data-g="mem" aria-pressed="false">Memory</button>
   </div>
   <div class="card" id="game"></div>
-  <div class="petcard"><iframe class="petframe" src="pet.html" loading="lazy" title="Heart pet: a virtual pet to hatch, feed, play with, clean and put to bed"></iframe></div>
+  <div class="petcard"><iframe class="petframe" src="pet.html?v=3" loading="lazy" title="Heart pet: a virtual pet to hatch, feed, play with, clean and put to bed"></iframe></div>
 </div></section>
 
 <section id="v-routine" class="band"><div class="wrap">
@@ -583,7 +583,7 @@ function show() {
 addEventListener("hashchange", show);
 drawKids(); drawGame(); show();
 }
-if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
 </html>
