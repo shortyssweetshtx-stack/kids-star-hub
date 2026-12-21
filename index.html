@@ -219,7 +219,7 @@ dialog::backdrop{background:#0008}
 const KEY = "kidsStarHub.v1", GOAL = 20;
 const CHORES = ["Make the bed", "Feed the pet", "Put toys away", "Help set the table", "Clothes in the basket", "Be kind to each other"];
 const MORNING = [["tooth","Brush teeth"],["shirt","Get dressed"],["bed","Make the bed"],["bowl","Eat breakfast"],["bag","Pack school bag"],["shoe","Shoes on"]];
-const BEDTIME = [["toy","Tidy toys"],["bath","Bath time"],["pj","Pajamas on"],["tooth","Brush teeth"],["book","Read a book"],["moon","Lights out"]];
+const BEDTIME = [["dinner","Eat dinner"],["toy","Tidy toys"],["bath","Bath time"],["pj","Pajamas on"],["tooth","Brush teeth"],["potty","Go potty"],["book","Read a book"],["moon","Lights out"]];
 const HOLIDAYS = [[1,1,"New Year's Day"],[2,14,"Valentine's Day"],[3,17,"St. Patrick's Day"],[4,1,"April Fools' Day"],[4,22,"Earth Day"],[6,21,"First day of summer"],[10,31,"Halloween"],[12,25,"Christmas"]];
 const ONCE = [["2027-01-06","Back to school"]];
 const NAMES = ["Kid 1","Kid 2"];   // type each kid's name on the star chart: it is saved on this iPad only
@@ -434,9 +434,13 @@ const ICONS = {
   pj: `<path d="M12 6l-6 6 3 4 3-2v22h8l2-12 2 12h8V14l3 2 3-4-6-6z" fill="#8e4fd6"/><circle cx="16" cy="18" r="1.8" fill="#fff"/><circle cx="26" cy="24" r="1.8" fill="#fff"/><circle cx="18" cy="30" r="1.8" fill="#fff"/>`,
   book: `<path d="M22 10c-5-3-11-3-16-1v26c5-2 11-2 16 1 5-3 11-3 16-1V9c-5-2-11-2-16 1z" fill="#1e9e4a"/><path d="M22 10v26" stroke="#fff" stroke-width="2"/>`,
   moon: `<path d="M28 6a15 15 0 1 0 10 25A13 13 0 0 1 28 6z" fill="#ffc53d"/>`,
+  dinner: `<circle cx="22" cy="23" r="13" fill="#fff" stroke="#ff7a59" stroke-width="3"/><circle cx="22" cy="23" r="7" fill="#ffc53d"/><path d="M5 8v10M3 8v6a2 2 0 0 0 4 0V8M5 18v18" stroke="#8e4fd6" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M39 8c-3 2-3 8 0 10v18" stroke="#8e4fd6" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+  potty: `<rect x="9" y="5" width="18" height="12" rx="3" fill="#2f6fe4"/><path d="M7 19h30c0 7-5 11-11 11h-1l2 8H15l2-8c-6-1-10-5-10-11z" fill="#fff" stroke="#2f6fe4" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="22" cy="19" rx="13" ry="3" fill="#cfe0ff"/>`,
 };
 const icon = k => `<svg viewBox="0 0 44 44" aria-hidden="true">${ICONS[k]}</svg>`;
-function checkDay() { if (S.routine.day !== todayStr()) S.routine = { day: todayStr(), ticks: [[], []] }; if (!S.routine.got) S.routine.got = [[], []]; }
+function checkDay() { if (S.routine.day !== todayStr()) S.routine = { day: todayStr(), ticks: [[], []], v2: 1 }; if (!S.routine.got) S.routine.got = [[], []];
+  // Bedtime gained Eat dinner (first) and Go potty: move ticks made on the old list to their new places.
+  if (!S.routine.v2) { const to = { b0: "b1", b1: "b2", b2: "b3", b3: "b4", b4: "b6", b5: "b7" }; S.routine.ticks = S.routine.ticks.map(t => t.map(x => to[x] || x)); S.routine.v2 = 1; } }
 function drawRkid() {
   $("rkid").innerHTML = S.kids.map((k, i) => `<button data-r="${i}" aria-pressed="${S.rkid === i}">${esc(k.name)}</button>`).join("");
 }
