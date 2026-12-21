@@ -1,6 +1,6 @@
 // Keeps the app working offline. Pages (index.html, pet.html) load fresh from the web first and use the
 // saved copy only when offline, so an update shows at once. Pictures load from the saved copy first.
-const CACHE = "star-hub-v10";
+const CACHE = "star-hub-v11";
 const FILES = ["./", "index.html", "pet.html", "manifest.webmanifest", "img/star-purple.png", "img/star-pink.png", "img/star-empty.png", "img/apple-touch-icon.png", "img/icon-192.png", "img/icon-512.png"];
 // "reload" skips the browser's own short-term copy, so the saved files are the newest ones.
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" }))))); self.skipWaiting(); });
