@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Star hub">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ff6fae">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" href="img/icon-192.png">
+<title>Kids star hub</title>
+<meta name="claude:search" content="A bright kids' hub for two children, with four sections: a sticker chart of glossy purple and pink 3D stars that sparkle when added, with chores and a rewards shop where stars are traded for Robux, money, a toy, a snack, a fun place, a mini iPhone or an iPad, with a full reward history, simple learning games (math, spelling and a memory match), morning and bedtime routine checklists with pictures, and countdowns to holidays and birthdays with a fun fact of the day. A pink, yellow and purple gradient background, big rounded buttons sized for small fingers on an iPad. Also known as a chore chart, reward chart, kids' dashboard or family home page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:light-dark(#ffbfdc,#3e162b);--well:light-dark(#ffa3cf,#53223b);--card:light-dark(#fff3f8,#2c0f1f);
+--ink:light-dark(#331123,#ffecf4);--gray:light-dark(#5c3048,#e9c3d6);--accent:light-dark(#800953,#ffa9d2);
+--star:#ffc53d;--starline:light-dark(#8a5a00,#ffe08a);--sky:light-dark(#2f6fe4,#7fa8ff);--ok:light-dark(#1e7b34,#6fdc8c);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:linear-gradient(160deg,#ffb3d9 0%,#ffe27a 48%,#c9a2f2 100%) fixed;background-color:#ffd1e8;color:var(--ink);font:17px/1.5 Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:700}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(28px,4.5vw,40px)}h3{font-size:22px}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:18px;min-height:48px;padding:8px 18px;background:var(--ink);color:var(--bg);font-weight:600;font-size:18px}
+button.soft{background:var(--well);color:var(--ink)}
+button.line{background:transparent;color:var(--ink);border:2px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid var(--sky);outline-offset:2px}
+input{font-size:17px;min-height:48px;border-radius:14px;border:2px solid color-mix(in srgb,var(--ink) 25%,transparent);background:var(--card);padding:8px 12px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:#ff6fae;box-shadow:0 2px 0 #e0408c;padding:calc(10px + env(safe-area-inset-top,0px)) max(5vw,16px,env(safe-area-inset-right,0px)) 10px max(5vw,16px,env(safe-area-inset-left,0px))}
+footer{padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))!important}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;align-items:center}
+nav a{flex:none;color:#3a0a24;text-decoration:none;font-weight:600;font-size:18px;padding:10px 18px;border-radius:999px;min-height:48px;display:flex;align-items:center;gap:8px}
+nav a[aria-current=page]{background:var(--star);color:#331123}
+nav b{flex:none;color:#3a0a24;font-size:20px;margin-right:8px}
+section{display:none}section.on{display:block}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:24px}
+.sub{color:var(--gray);font-size:18px;margin-top:8px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.card{background:var(--card);border-radius:28px;padding:clamp(18px,3vw,28px)}
+.kid{display:grid;gap:16px}
+.kidtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.kidtop input{font-size:28px;font-weight:700;width:9em;border-color:transparent;background:transparent;padding-left:0;color:var(--kc,var(--ink))}
+.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-top:18px}
+.prize{background:#fff;border-radius:22px;padding:16px;display:grid;gap:10px;align-content:start;border:3px solid #ffe27a}
+.prize svg{width:56px;height:56px}
+.prize h3{font-size:22px}
+.cost{display:flex;align-items:center;gap:8px;color:var(--gray);font-size:16px}
+.cost input{width:76px;min-height:40px;text-align:center;font-weight:600}
+.step{display:flex;align-items:center;gap:8px}
+.step button{min-height:44px;width:44px;padding:0;background:var(--well);color:var(--ink);font-size:22px}
+.step b{font-size:22px;min-width:3.6em;text-align:center}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.who button{font-size:16px;padding:6px 8px;min-height:48px;color:#fff}
+.who .k0b{background:#9a2fd0}.who .k1b{background:#e0408c}
+.who button:disabled{opacity:.35;cursor:not-allowed}
+.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;color:var(--gray);font-size:15px}
+.tally span{background:var(--kw);border-radius:16px;padding:8px 4px}
+.tally b{display:block;font-size:28px;line-height:1.1;color:var(--ink)}
+.log{max-height:440px;overflow-y:auto;list-style:none;padding:0;margin:16px 0 0;display:grid;gap:6px}
+.log li{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border-radius:18px;padding:12px 10px 12px 18px;font-size:19px}
+#rsum{font-size:19px;gap:16px}
+#rsum>div{padding:22px 24px!important;border-radius:24px!important}
+#rsum>div>b{font-size:32px!important}
+#rsum p{margin-top:8px}
+.log li span{flex:1 1 200px}
+.log button{min-height:40px;font-size:15px;padding:4px 12px}
+.big{font-size:56px;font-weight:700;line-height:1;margin-left:auto;color:var(--kc,var(--accent))}
+.k0{--kc:#9a2fd0;--kw:#e6c6f7}.k1{--kc:#e0408c;--kw:#ffb3d6}
+.k0 .pill,.k1 .pill{background:var(--kw)}
+.stars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px 10px;max-width:420px}
+.st{position:relative;aspect-ratio:1}
+.st img{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 2px #33112333)}
+.st.new img{animation:land .6s cubic-bezier(.3,1.6,.5,1)}
+.spark{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px;pointer-events:none;background:var(--c,#fff6b0);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:fly .8s ease-out forwards}
+@keyframes fly{0%{transform:translate(0,0) scale(.2) rotate(0);opacity:1}70%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.1) rotate(180deg);opacity:0}}
+@keyframes land{0%{transform:scale(.2) rotate(-40deg)}100%{transform:none}}
+.glow{position:absolute;inset:-30%;border-radius:50%;background:radial-gradient(#fff9 0,#ffe27a66 35%,transparent 70%);pointer-events:none;animation:glow .8s ease-out forwards}
+@keyframes glow{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.4);opacity:0}}
+.goal{display:flex;justify-content:space-between;gap:8px;color:var(--gray);flex-wrap:wrap}
+.nextp{font-size:clamp(22px,3vw,26px);font-weight:700;line-height:1.2;color:var(--kc,var(--ink))}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row button{flex:1 1 auto}
+.add{background:var(--star);color:#331123;font-size:22px;min-height:64px}
+.chores{display:grid;gap:8px;list-style:none;margin:0;padding:0}
+.chores button,.steps button{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:var(--kw,var(--well));color:var(--ink);font-weight:500;min-height:60px}
+.box{flex:none;width:32px;height:32px;border-radius:10px;border:3px solid var(--ink);display:grid;place-items:center;background:var(--card)}
+.done .box{background:var(--kc,var(--ok));border-color:var(--kc,var(--ok))}
+.done .box::after{content:"";width:9px;height:16px;border:solid var(--card);border-width:0 4px 4px 0;transform:rotate(45deg) translate(-1px,-2px)}
+.done span.t{text-decoration:line-through;opacity:.7}
+.pill{display:inline-block;background:var(--well);border-radius:999px;padding:4px 14px;font-weight:600}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.reward{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.reward input{flex:1 1 220px}
+/* games */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button[aria-pressed=true]{background:var(--star);color:#331123}
+.tabs button[aria-pressed=false]{background:var(--well);color:var(--ink)}
+.q{font-size:clamp(48px,10vw,88px);font-weight:700;text-align:center;line-height:1.1;margin:12px 0 20px}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.choices button{font-size:clamp(28px,5vw,40px);min-height:88px;background:var(--well);color:var(--ink)}
+.choices button.right{background:var(--ok);color:#fff}
+.choices button.wrong{background:var(--bad);color:#fff}
+.say{text-align:center;font-size:22px;font-weight:600;min-height:36px;margin-top:14px}
+.score{display:flex;gap:16px;justify-content:center;color:var(--gray);margin-top:8px}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:560px;margin:0 auto}
+.mem button{aspect-ratio:1;min-height:0;padding:10%;background:var(--accent);border-radius:18px}
+.mem button.up,.mem button.got{background:var(--card);border:3px solid var(--well)}
+.mem button.got{opacity:.55}
+.mem svg{width:100%;height:100%;display:block}
+/* routine */
+.steps{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.steps svg{flex:none;width:44px;height:44px}
+.meter{height:18px;border-radius:999px;background:color-mix(in srgb,var(--ink) 15%,transparent);overflow:hidden;margin:14px 0 18px}
+.meter i{display:block;height:100%;background:var(--kc,var(--star));border-radius:999px;transition:width .3s}
+/* countdown */
+.days{display:grid;gap:10px}
+.dayrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;background:var(--card);border-radius:20px;padding:14px 18px}
+.dayrow b{font-size:20px}
+.dayrow .n{grid-row:span 2;font-size:34px;font-weight:700;color:var(--accent);text-align:right}
+.dayrow small{color:var(--gray);font-size:15px}
+.dayrow .x{min-height:44px;padding:4px 12px;font-size:15px}
+.bar{grid-column:1/-1;height:10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.bar i{display:block;height:100%;border-radius:999px;background:var(--star)}
+.next{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.next .num{font-size:clamp(64px,12vw,120px);font-weight:700;line-height:.9;color:var(--accent)}
+.fact{font-size:clamp(22px,3vw,30px);font-weight:600;line-height:1.25;margin:10px 0 18px}
+form.addday{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+form.addday input{flex:1 1 160px}
+body{min-height:100dvh;display:flex;flex-direction:column}main{flex:1}
+footer{background:var(--ink);color:var(--bg);text-align:center;padding:22px 16px;font-size:15px}
+dialog{border:0;border-radius:24px;background:var(--card);color:var(--ink);padding:24px;max-width:360px}
+dialog::backdrop{background:#0008}
+.note{font-size:14px;color:var(--gray);margin-top:12px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes pop{50%{transform:scale(1.3)}}
+.pop{animation:pop .35s ease}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap">
+<b>Star hub</b>
+<a href="#stars" data-v="stars">Stars</a>
+<a href="#games" data-v="games">Games</a>
+<a href="#routine" data-v="routine">Routine</a>
+<a href="#countdown" data-v="countdown">Countdown</a>
+</div></nav>
+
+<main>
+<section id="v-stars" class="band"><div class="wrap">
+  <div class="head"><div><h1>Star chart</h1><p class="sub">Tap a chore when it's done to earn a star. Stars roll over every week, and chores start fresh each Monday.</p></div>
+  </div>
+  <div class="grid2" id="kids"></div>
+  <div class="card" style="margin-top:20px">
+    <div class="head" style="margin:0"><div><h2>Rewards</h2><p class="sub">Trade stars for a treat. Save up for the big ones!</p></div></div>
+    <div class="shop" id="shop"></div>
+    <h2 style="margin-top:32px">Reward history</h2>
+    <div class="tally" id="rsum" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:10px;text-align:left"></div>
+    <ul class="log" id="log"></ul>
+  </div>
+</div></section>
+
+<section id="v-games" class="band"><div class="wrap">
+  <div class="head"><div><h1>Games</h1><p class="sub">Pick a game. Every right answer is a point.</p></div></div>
+  <div class="tabs" id="gtabs">
+    <button data-g="math" aria-pressed="true">Math</button>
+    <button data-g="spell" aria-pressed="false">Spelling</button>
+    <button data-g="mem" aria-pressed="false">Memory</button>
+  </div>
+  <div class="card" id="game"></div>
+</div></section>
+
+<section id="v-routine" class="band"><div class="wrap">
+  <div class="head"><div><h1>Routine</h1><p class="sub">Ticks clear by themselves every morning.</p></div>
+  <div class="tabs" id="rkid" style="margin:0"></div></div>
+  <div class="grid2" id="routines"></div>
+</div></section>
+
+<section id="v-countdown" class="band"><div class="wrap">
+  <div class="head"><div><h1>Big days</h1><p class="sub">How many sleeps until the next fun day?</p></div></div>
+  <div class="grid2" style="align-items:start">
+    <div class="card">
+      <div class="next" id="next"></div>
+      <div class="days" id="days" style="margin-top:20px"></div>
+      <form class="addday" id="addday">
+        <input id="dname" aria-label="Name of the day" placeholder="Birthday, trip…" required>
+        <input id="ddate" type="date" aria-label="Date" required>
+        <button>Add</button>
+      </form>
+    </div>
+    <div class="card">
+      <h3>Fun fact</h3>
+      <p class="fact" id="fact"></p>
+      <button class="soft" id="morefact">Another fact</button>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer>Made for our star kids · saved on this iPad only</footer>
+
+<dialog id="tdlg"><h3 id="tq"></h3><p class="sub" id="tsub" style="margin:10px 0 18px"></p>
+<div class="row"><button class="soft" id="tno">Not yet</button><button id="tyes">Trade</button></div></dialog>
+
+
+<script>
+{
+const KEY = "kidsStarHub.v1", GOAL = 20;
+const CHORES = ["Make the bed", "Feed the pet", "Put toys away", "Help set the table", "Clothes in the basket", "Be kind to each other"];
+const MORNING = [["tooth","Brush teeth"],["shirt","Get dressed"],["bed","Make the bed"],["bowl","Eat breakfast"],["bag","Pack school bag"],["shoe","Shoes on"]];
+const BEDTIME = [["toy","Tidy toys"],["bath","Bath time"],["pj","Pajamas on"],["tooth","Brush teeth"],["book","Read a book"],["moon","Lights out"]];
+const HOLIDAYS = [[1,1,"New Year's Day"],[2,14,"Valentine's Day"],[3,17,"St. Patrick's Day"],[4,1,"April Fools' Day"],[4,22,"Earth Day"],[6,21,"First day of summer"],[10,31,"Halloween"],[12,25,"Christmas"]];
+const ONCE = [["2027-01-06","Back to school"]];
+const NAMES = ["Kid 1","Kid 2"];   // type each kid's name on the star chart: it is saved on this iPad only
+const FACTS = ["Octopuses have three hearts.","A group of flamingos is called a flamboyance.","Honey never goes bad.","Butterflies taste with their feet.","A day on Venus is longer than its year.","Bananas are berries, but strawberries are not.","Sea otters hold hands while they sleep.","Frogs drink water through their skin.","Elephants can't jump.","Starfish have no brain.","A blue whale is longer than a school bus.","The Moon has moonquakes.","Sloths can hold their breath longer than dolphins.","Penguins can't fly, but they are super fast swimmers.","A snail has thousands of tiny teeth."];
+const WORDS = ["cat","dog","sun","fish","frog","tree","cake","jump","play","rain","star","boat","milk","bird","green","happy","house","apple","snake","train"];
+const SHAPES = ["#ffc53d","#2f6fe4","#1e9e4a","#ff7a59","#8e4fd6","#00a6b5"];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2, "0");
+const todayStr = () => { const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
+const dayNum = s => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d) / 864e5; };
+
+const fresh = () => ({ kids: [{ name: NAMES[0], stars: 0, chores: [] }, { name: NAMES[1], stars: 0, chores: [] }], reward: "", routine: { day: todayStr(), ticks: [[], []] }, rkid: 0, days: [], factAt: 0, best: { math: 0, spell: 0 } });
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)) || fresh(); } catch { S = fresh(); }
+S.kids.forEach((k, i) => { if (k.name === "Kid " + (i + 1)) k.name = NAMES[i]; });
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+window.claude?.hot?.snapshot?.(() => S);
+
+const STAR_IMG = ["img/star-purple.png", "img/star-pink.png"];   // first kid purple, second kid pink
+const starImg = (kid, on) => `<span class="st${on ? " on" : ""}"><img src="${on ? STAR_IMG[kid] : "img/star-empty.png"}" alt=""></span>`;
+
+/* ---------- Stars ---------- */
+function drawKids() {
+  $("kids").innerHTML = S.kids.map((k, i) => `<div class="card kid k${i}">
+    <div class="kidtop"><input id="kname${i}" value="${esc(k.name)}" aria-label="Name ${i + 1}"><span class="big" id="kc${i}">${k.stars}</span></div>
+    <div class="stars" aria-label="${k.stars} stars">${Array.from({ length: GOAL }, (_, s) => starImg(i, s < k.stars)).join("")}</div>${k.stars > GOAL ? `<p class="more" style="color:var(--kc);font-weight:700;margin-top:-6px">+ ${k.stars - GOAL} more stars saved</p>` : ""}
+    <div class="tally"><span>This week<b>${k.wk}</b></span><span>All time<b>${k.total}</b></span><span>To spend<b style="color:var(--kc)">${k.stars}</b></span></div>
+    <div class="goal"><span class="nextp">${nextPrize(k.stars)}</span></div>
+    <div class="row"><button class="add" data-add="${i}">+ Star</button><button class="line" data-sub="${i}" ${k.stars ? "" : "disabled"}>− Take back</button></div>
+    <ul class="chores">${CHORES.map((c, j) => { const d = k.chores.includes(j); return `<li><button class="${d ? "done" : ""}" data-kid="${i}" data-ch="${j}" aria-pressed="${d}"><span class="box"></span><span class="t">${esc(c)}</span></button></li>`; }).join("")}</ul>
+  </div>`).join("");
+  drawShop();
+  S.kids.forEach((k, i) => $("kname" + i).addEventListener("input", e => { k.name = e.target.value.slice(0, 20) || NAMES[i]; save(); drawRkid(); }));
+}
+function bump(i) {
+  const el = $("kc" + i); if (el) { el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const on = document.querySelectorAll("#kids > .card")[i]?.querySelectorAll(".st.on"), st = on?.[on.length - 1];
+  if (!st) return;
+  st.classList.add("new");
+  const colors = ["#fff6b0", "#ffffff", "#ffd23f", i ? "#ff8fc8" : "#c48bff"];
+  st.insertAdjacentHTML("beforeend", `<span class="glow"></span>` + Array.from({ length: 10 }, (_, k) => {
+    const a = k / 10 * Math.PI * 2 + Math.random() * .4, d = 46 + Math.random() * 34;
+    return `<span class="spark" style="--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d}px;--c:${colors[k % 4]};animation-delay:${Math.random() * 120}ms"></span>`;
+  }).join(""));
+  setTimeout(() => st.querySelectorAll(".spark,.glow").forEach(x => x.remove()), 1100);
+}
+/* Stars roll over: the balance and the all-time total stay; each Monday the chore ticks and "this week" start fresh. */
+const monday = () => { const d = new Date(); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
+S.kids.forEach(k => { if (k.total == null) k.total = k.stars; if (k.wk == null) k.wk = k.stars; });
+function rollWeek() { if (S.week !== monday()) { if (S.week) S.kids.forEach(k => { k.chores = []; k.wk = 0; }); S.week = monday(); save(); } }
+rollWeek();
+const earn = (k, d) => { if (d < 0 && k.stars < 1) return false; k.stars += d; k.total = Math.max(0, k.total + d); k.wk = Math.max(0, k.wk + d); return true; };
+$("kids").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; rollWeek();
+  if (b.dataset.add) { const i = +b.dataset.add; earn(S.kids[i], 1); save(); drawKids(); bump(i); }
+  else if (b.dataset.sub) { const i = +b.dataset.sub; earn(S.kids[i], -1); save(); drawKids(); }
+  else if (b.dataset.ch) { const i = +b.dataset.kid, k = S.kids[i], j = +b.dataset.ch;
+    if (k.chores.includes(j)) { k.chores = k.chores.filter(x => x !== j); earn(k, -1); } else { k.chores.push(j); earn(k, 1); }
+    save(); drawKids(); if (k.chores.includes(j)) bump(i); }
+});
+/* ---------- Rewards ---------- */
+const PRIZES = [
+  ["robux", "Robux", `<path d="M14 18h28c7 0 11 6 11 14s-3 14-8 14c-4 0-6-5-9-8H20c-3 3-5 8-9 8-5 0-8-6-8-14s4-14 11-14z" fill="#35b24a"/><path d="M15 26v10M10 31h10" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="38" cy="27" r="3.2" fill="#ffc53d"/><circle cx="44" cy="33" r="3.2" fill="#ff6fae"/>`],
+  ["money", "Money", `<circle cx="28" cy="28" r="24" fill="#ffc53d" stroke="#c98a00" stroke-width="3"/><text x="28" y="37" text-anchor="middle" font-size="26" font-weight="700" fill="#7a4d00" font-family="Fredoka,sans-serif">$</text>`],
+  ["toy", "Toy", `<rect x="6" y="28" width="20" height="20" rx="3" fill="#ffc53d"/><rect x="30" y="28" width="20" height="20" rx="3" fill="#2f6fe4"/><rect x="18" y="7" width="20" height="20" rx="3" fill="#ff6fae"/>`],
+  ["snack", "Snack", `<circle cx="28" cy="28" r="23" fill="#d99a4e"/><circle cx="20" cy="20" r="3.5" fill="#5a3315"/><circle cx="34" cy="24" r="3.5" fill="#5a3315"/><circle cx="24" cy="35" r="3.5" fill="#5a3315"/><circle cx="37" cy="37" r="3" fill="#5a3315"/>`],
+  ["place", "Fun place", `<circle cx="28" cy="24" r="17" fill="none" stroke="#9a2fd0" stroke-width="4"/><path d="M28 24L14 52M28 24l14 28" stroke="#9a2fd0" stroke-width="4" stroke-linecap="round"/><circle cx="28" cy="7" r="4" fill="#ff6fae"/><circle cx="45" cy="24" r="4" fill="#ffc53d"/><circle cx="11" cy="24" r="4" fill="#2f6fe4"/><circle cx="28" cy="41" r="4" fill="#35b24a"/>`],
+  ["phone", "Mini iPhone", `<rect x="15" y="3" width="26" height="50" rx="7" fill="#2b2b33"/><rect x="18" y="9" width="20" height="38" rx="3" fill="#7fc8ff"/><rect x="23" y="5.5" width="10" height="2" rx="1" fill="#555"/><circle cx="28" cy="50" r="1.5" fill="#666"/>`],
+  ["ipad", "iPad", `<rect x="5" y="8" width="46" height="40" rx="6" fill="#2b2b33"/><rect x="9" y="12" width="38" height="32" rx="2" fill="#b49cff"/><circle cx="28" cy="10" r="1" fill="#666"/>`],
+];
+const CENTS = 25;
+const COSTS = { robux: 12, toy: 25, snack: 8, place: 50, phone: 200, ipad: 600 };
+S.cash = S.cash || 4; S.log = S.log || [];
+const money = stars => "$" + (stars * CENTS / 100).toFixed(2);
+const costOf = id => id === "money" ? S.cash : COSTS[id];
+const labelOf = id => id === "money" ? money(S.cash) + " money" : PRIZES.find(p => p[0] === id)[1];
+function nextPrize(n) {
+  const c = PRIZES.filter(p => p[0] !== "money").map(p => [p[1], COSTS[p[0]]]).sort((a, b) => a[1] - b[1]).find(([, c]) => c > n);
+  return c ? (c[1] - n) + " more for " + c[0] : "Enough for any reward!";
+}
+function drawShop() {
+  $("shop").innerHTML = PRIZES.map(([id, name, art]) => `<div class="prize">
+    <svg viewBox="0 0 56 56" aria-hidden="true">${art}</svg><h3>${name}</h3>
+    ${id === "money"
+      ? `<p class="cost">25¢ a star</p><div class="step"><button data-cash="-1" aria-label="Fewer stars">−</button><b>${S.cash} ★</b><button data-cash="1" aria-label="More stars">+</button></div><p class="cost">= <b style="color:var(--ink);font-size:20px">${money(S.cash)}</b></p>`
+      : `<p class="cost"><b style="color:var(--ink);font-size:20px">${COSTS[id]}</b> stars</p>${COSTS[id] >= 200 ? `<p class="cost">Saving up: ${S.kids.map(k => esc(k.name) + " " + k.stars).join(" · ")}</p>` : ""}`}
+    <div class="who">${S.kids.map((k, i) => `<button class="k${i}b" data-buy="${id}" data-kid="${i}" ${k.stars < costOf(id) ? "disabled" : ""}>${esc(k.name)}</button>`).join("")}</div>
+  </div>`).join("");
+  const fmt = t => new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  const fmtY = t => new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+  const centsOf = e => e.cents ?? (/^\$/.test(e.what) ? e.stars * CENTS : 0);
+  $("rsum").innerHTML = S.kids.map((k, i) => { const mine = S.log.filter(e => e.kid === i), counts = {};
+    mine.forEach(e => { const n = e.id === "money" || /^\$/.test(e.what) ? "Money" : e.what; counts[n] = (counts[n] || 0) + 1; });
+    return `<div class="k${i}" style="background:var(--kw);border-radius:18px;padding:14px 16px;color:var(--ink)">
+      <b style="font-size:22px;color:var(--kc);display:inline">${esc(k.name)}</b>
+      <p>${mine.length} ${mine.length === 1 ? "reward" : "rewards"} · ${mine.reduce((a, e) => a + e.stars, 0)} stars spent · ${money(mine.reduce((a, e) => a + centsOf(e), 0) / CENTS)} cashed out</p>
+      <p style="color:var(--gray)">${Object.entries(counts).map(([n, c]) => esc(n) + " × " + c).join(" · ") || "No rewards yet"}</p></div>`; }).join("");
+  $("log").innerHTML = S.log.slice().reverse().map((e, j) => `<li class="k${e.kid}"><span><b style="color:var(--kc)">${esc(S.kids[e.kid].name)}</b> traded ${e.stars} ${e.stars === 1 ? "star" : "stars"} for ${esc(e.what)} · ${fmtY(e.at)}</span>${j === 0 ? `<button class="line" data-undo="1">Undo</button>` : ""}</li>`).join("");
+}
+let pending = null;
+$("shop").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.cash) { S.cash = Math.max(1, Math.min(400, S.cash + +b.dataset.cash)); save(); drawShop(); return; }
+  if (b.dataset.buy) {
+    const id = b.dataset.buy, i = +b.dataset.kid, c = costOf(id);
+    pending = { id, kid: i, stars: c, what: labelOf(id) };
+    $("tq").textContent = `${S.kids[i].name}: trade ${c} ${c === 1 ? "star" : "stars"} for ${pending.what}?`;
+    $("tsub").textContent = `${S.kids[i].stars - c} stars left after this.`;
+    $("tdlg").showModal();
+  }
+});
+$("tno").addEventListener("click", () => { pending = null; $("tdlg").close(); });
+$("tyes").addEventListener("click", () => {
+  const p = pending; $("tdlg").close(); pending = null;
+  if (!p || S.kids[p.kid].stars < p.stars) return;
+  S.kids[p.kid].stars -= p.stars; S.log.push({ kid: p.kid, id: p.id, stars: p.stars, what: p.what, cents: p.id === "money" ? p.stars * CENTS : 0, at: Date.now() });
+  save(); drawKids();
+});
+$("log").addEventListener("click", e => {
+  if (!e.target.closest("[data-undo]")) return;
+  const last = S.log.pop(); if (last) S.kids[last.kid].stars += last.stars;
+  save(); drawKids();
+});
+
+
+/* ---------- Games ---------- */
+let G = "math", round = null, score = 0, tries = 0;
+const rnd = n => Math.floor(Math.random() * n);
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function choicesFor(right, wrongs) { return shuffle([right, ...shuffle([...new Set(wrongs.filter(w => w !== right))]).slice(0, 2)]); }
+function newMath() {
+  const plus = Math.random() < .6; let a = 1 + rnd(10), b = 1 + rnd(9);
+  if (!plus && b > a) [a, b] = [b, a];
+  const ans = plus ? a + b : a - b;
+  return { q: `${a} ${plus ? "+" : "−"} ${b}`, ans: String(ans), opts: choicesFor(String(ans), [ans + 1, ans - 1, ans + 2, ans - 2, ans + 10].filter(x => x >= 0).map(String)) };
+}
+function misspell(w) {
+  const out = new Set(), vowels = "aeiou";
+  for (let t = 0; out.size < 4 && t < 40; t++) {
+    const i = rnd(w.length), c = w[i]; let m;
+    if (t % 3 === 0 && i < w.length - 1) m = w.slice(0, i) + w[i + 1] + w[i] + w.slice(i + 2);
+    else if (vowels.includes(c)) m = w.slice(0, i) + vowels[(vowels.indexOf(c) + 1 + rnd(4)) % 5] + w.slice(i + 1);
+    else m = w.slice(0, i) + c + c + w.slice(i + 1);
+    if (m !== w) out.add(m);
+  }
+  return [...out];
+}
+function newSpell() { const w = WORDS[rnd(WORDS.length)]; return { q: w, ans: w, opts: choicesFor(w, misspell(w)) }; }
+function drawQuiz() {
+  round = G === "math" ? newMath() : newSpell();
+  const prompt = G === "math" ? `<p class="q">${esc(round.q)} = ?</p>` : `<p class="q" style="font-size:clamp(30px,5vw,44px)">Which one is spelled right?</p>`;
+  $("game").innerHTML = `${prompt}<div class="choices">${round.opts.map(o => `<button data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>
+  <p class="say" id="say" aria-live="polite"></p><div class="score"><span>Points: <b>${score}</b></span><span>Best: <b>${S.best[G]}</b></span></div>`;
+}
+function newMem() {
+  const cards = shuffle([...SHAPES.keys(), ...SHAPES.keys()].map((s, i) => ({ s, id: i })));
+  round = { cards, up: [], got: [], moves: 0 };
+  drawMem();
+}
+const shapeSvg = s => { const c = SHAPES[s]; return `<svg viewBox="0 0 40 40" aria-hidden="true">${[
+  `<circle cx="20" cy="20" r="15" fill="${c}"/>`, `<rect x="6" y="6" width="28" height="28" rx="5" fill="${c}"/>`,
+  `<path d="M20 4l16 30H4z" fill="${c}"/>`, `<path d="M20 3l4.6 10.6 11.4 1.1-8.6 7.6 2.6 11.2L20 27.6 10 33.5l2.6-11.2L4 14.7l11.4-1.1z" fill="${c}"/>`,
+  `<path d="M20 35C8 26 3 19 3 13a8 8 0 0 1 17-3 8 8 0 0 1 17 3c0 6-5 13-17 22z" fill="${c}"/>`, `<path d="M20 4l16 16-16 16L4 20z" fill="${c}"/>`][s]}</svg>`; };
+const shapeName = ["circle", "square", "triangle", "star", "heart", "diamond"];
+function drawMem() {
+  const r = round, won = r.got.length === r.cards.length;
+  $("game").innerHTML = `<div class="mem">${r.cards.map((c, i) => { const open = r.up.includes(i) || r.got.includes(i);
+    return `<button data-m="${i}" class="${r.got.includes(i) ? "got" : r.up.includes(i) ? "up" : ""}" aria-label="${open ? shapeName[c.s] : "Hidden card " + (i + 1)}">${open ? shapeSvg(c.s) : ""}</button>`; }).join("")}</div>
+  <p class="say" aria-live="polite">${won ? "You found them all in " + r.moves + " turns!" : "Find the matching pairs. Turns: " + r.moves}</p>
+  ${won ? `<div class="row" style="justify-content:center;margin-top:12px"><button id="again" style="flex:0 1 240px">Play again</button></div>` : ""}`;
+}
+function drawGame() {
+  document.querySelectorAll("#gtabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.g === G));
+  G === "mem" ? newMem() : drawQuiz();
+}
+$("gtabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; G = b.dataset.g; score = 0; drawGame(); });
+$("game").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.id === "again") return newMem();
+  if (b.dataset.m !== undefined) {
+    const i = +b.dataset.m, r = round;
+    if (r.got.includes(i) || r.up.includes(i) || r.up.length === 2) return;
+    r.up.push(i); drawMem();
+    if (r.up.length === 2) {
+      r.moves++;
+      const [a, c] = r.up;
+      setTimeout(() => { if (r.cards[a].s === r.cards[c].s) r.got.push(a, c); r.up = []; if (round === r) drawMem(); }, r.cards[a].s === r.cards[c].s ? 350 : 900);
+    }
+    return;
+  }
+  if (b.dataset.o !== undefined && round && !round.done) {
+    const ok = b.dataset.o === round.ans;
+    b.classList.add(ok ? "right" : "wrong");
+    if (ok) { round.done = true; score++; if (score > S.best[G]) { S.best[G] = score; save(); } $("say").textContent = "Yes! Great job!"; setTimeout(drawQuiz, 900); }
+    else $("say").textContent = "Almost! Try again.";
+  }
+});
+
+/* ---------- Routine ---------- */
+const ICONS = {
+  tooth: `<path d="M14 6c-5 0-7 4-6 9 1 4 2 6 3 13 1 4 4 4 5 0l2-7 2 7c1 4 4 4 5 0 1-7 2-9 3-13 1-5-1-9-6-9-2 0-3 1-4 1s-2-1-4-1z" fill="#fff" stroke="#2f6fe4" stroke-width="2.5"/>`,
+  shirt: `<path d="M14 6l-8 5 3 7 4-2v18h18V16l4 2 3-7-8-5c-1 3-4 4-6 4s-5-1-6-4z" fill="#2f6fe4"/>`,
+  bed: `<rect x="4" y="20" width="36" height="10" rx="3" fill="#8e4fd6"/><rect x="7" y="14" width="10" height="7" rx="3" fill="#fff" stroke="#8e4fd6" stroke-width="2"/><path d="M4 30v6M40 30v6" stroke="#8e4fd6" stroke-width="3" stroke-linecap="round"/>`,
+  bowl: `<path d="M5 20h34c0 9-7 15-17 15S5 29 5 20z" fill="#ff7a59"/><circle cx="16" cy="17" r="3" fill="#ffc53d"/><circle cx="23" cy="15" r="3" fill="#ffc53d"/><circle cx="29" cy="18" r="3" fill="#ffc53d"/>`,
+  bag: `<rect x="9" y="12" width="26" height="26" rx="6" fill="#1e9e4a"/><path d="M16 12V9a6 6 0 0 1 12 0v3" fill="none" stroke="#1e9e4a" stroke-width="3"/><rect x="14" y="24" width="16" height="9" rx="2" fill="#fff" opacity=".8"/>`,
+  shoe: `<path d="M5 22c4 0 8-4 10-8l8 6c4 3 10 3 14 6 2 2 2 6 0 6H5z" fill="#ff7a59"/><path d="M5 32h33" stroke="#331123" stroke-width="3"/>`,
+  toy: `<rect x="5" y="20" width="15" height="15" rx="2" fill="#ffc53d"/><rect x="22" y="20" width="15" height="15" rx="2" fill="#2f6fe4"/><rect x="13" y="5" width="15" height="15" rx="2" fill="#ff7a59"/>`,
+  bath: `<path d="M22 5C16 14 12 19 12 25a10 10 0 0 0 20 0c0-6-4-11-10-20z" fill="#00a6b5"/><circle cx="18" cy="25" r="3" fill="#fff" opacity=".7"/>`,
+  pj: `<path d="M12 6l-6 6 3 4 3-2v22h8l2-12 2 12h8V14l3 2 3-4-6-6z" fill="#8e4fd6"/><circle cx="16" cy="18" r="1.8" fill="#fff"/><circle cx="26" cy="24" r="1.8" fill="#fff"/><circle cx="18" cy="30" r="1.8" fill="#fff"/>`,
+  book: `<path d="M22 10c-5-3-11-3-16-1v26c5-2 11-2 16 1 5-3 11-3 16-1V9c-5-2-11-2-16 1z" fill="#1e9e4a"/><path d="M22 10v26" stroke="#fff" stroke-width="2"/>`,
+  moon: `<path d="M28 6a15 15 0 1 0 10 25A13 13 0 0 1 28 6z" fill="#ffc53d"/>`,
+};
+const icon = k => `<svg viewBox="0 0 44 44" aria-hidden="true">${ICONS[k]}</svg>`;
+function checkDay() { if (S.routine.day !== todayStr()) S.routine = { day: todayStr(), ticks: [[], []] }; }
+function drawRkid() {
+  $("rkid").innerHTML = S.kids.map((k, i) => `<button data-r="${i}" aria-pressed="${S.rkid === i}">${esc(k.name)}</button>`).join("");
+}
+function drawRoutine() {
+  checkDay(); drawRkid();
+  const t = S.routine.ticks[S.rkid];
+  $("routines").innerHTML = [["Morning", MORNING, "m"], ["Bedtime", BEDTIME, "b"]].map(([name, list, p]) => {
+    const n = list.filter((_, j) => t.includes(p + j)).length;
+    return `<div class="card k${S.rkid}"><div class="goal"><h2>${name}</h2><span class="pill">${n === list.length ? "All done!" : n + " of " + list.length}</span></div>
+    <div class="meter"><i style="width:${n / list.length * 100}%"></i></div>
+    <ul class="steps">${list.map(([ic, txt], j) => { const d = t.includes(p + j); return `<li><button class="${d ? "done" : ""}" data-s="${p + j}" aria-pressed="${d}">${icon(ic)}<span class="t" style="flex:1">${esc(txt)}</span><span class="box"></span></button></li>`; }).join("")}</ul></div>`;
+  }).join("");
+}
+$("rkid").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S.rkid = +b.dataset.r; save(); drawRoutine(); });
+$("routines").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; checkDay();
+  const t = S.routine.ticks[S.rkid], id = b.dataset.s;
+  S.routine.ticks[S.rkid] = t.includes(id) ? t.filter(x => x !== id) : [...t, id];
+  save(); drawRoutine();
+});
+
+/* ---------- Countdown ---------- */
+function nextDate(m, d) { const now = new Date(), t = todayStr(); let y = now.getFullYear(); let s = y + "-" + pad(m) + "-" + pad(d); if (s < t) s = (y + 1) + "-" + pad(m) + "-" + pad(d); return s; }
+function drawDays() {
+  const t = dayNum(todayStr());
+  const all = [...HOLIDAYS.map(([m, d, name]) => ({ name, date: nextDate(m, d), own: -1 })), ...ONCE.map(([date, name]) => ({ name, date, own: -1 })),
+    ...S.days.map((x, i) => { const [, m, d] = x.date.split("-").map(Number); return { name: x.name, date: x.yearly ? nextDate(m, d) : x.date, own: i }; })]
+    .map(x => ({ ...x, n: dayNum(x.date) - t })).filter(x => x.n >= 0).sort((a, b) => a.n - b.n);
+  const first = all[0];
+  const fmt = s => new Date(s + "T12:00").toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
+  $("next").innerHTML = first ? `<span class="num">${first.n === 0 ? "0" : first.n}</span><div><h2>${esc(first.name)}</h2><p class="sub">${first.n === 0 ? "It's today!" : first.n === 1 ? "Just one more sleep!" : first.n + " sleeps to go · " + esc(fmt(first.date))}</p></div>` : "";
+  const max = Math.max(...all.map(x => x.n), 1);
+  $("days").innerHTML = all.slice(1, 14).map(x => `<div class="dayrow"><div><b>${esc(x.name)}</b><br><small>${esc(fmt(x.date))}</small></div>
+    <span class="n">${x.n}<small> days</small></span>
+    ${x.own >= 0 ? `<button class="line x" data-del="${x.own}" aria-label="Remove ${esc(x.name)}">Remove</button>` : ""}
+    <div class="bar"><i style="width:${Math.max(3, 100 - x.n / max * 100)}%"></i></div></div>`).join("");
+}
+$("addday").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("dname").value.trim().slice(0, 40), date = $("ddate").value;
+  if (!name || !date) return;
+  S.days.push({ name, date, yearly: /birthday|bday/i.test(name) }); save();
+  $("dname").value = ""; $("ddate").value = ""; drawDays();
+});
+$("days").addEventListener("click", e => { const b = e.target.closest("[data-del]"); if (!b) return; S.days.splice(+b.dataset.del, 1); save(); drawDays(); });
+function drawFact() { const i = (dayNum(todayStr()) + S.factAt) % FACTS.length; $("fact").textContent = FACTS[i]; }
+$("morefact").addEventListener("click", () => { S.factAt++; save(); drawFact(); });
+
+/* ---------- Views ---------- */
+const VIEWS = ["stars", "games", "routine", "countdown"];
+function show() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "stars";
+  VIEWS.forEach(x => $("v-" + x).classList.toggle("on", x === v));
+  document.querySelectorAll("nav a").forEach(a => a.dataset.v === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  if (v === "routine") drawRoutine();
+  if (v === "countdown") { drawDays(); drawFact(); }
+}
+addEventListener("hashchange", show);
+drawKids(); drawGame(); show();
+}
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
